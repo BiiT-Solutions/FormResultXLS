@@ -9,7 +9,7 @@ import java.util.List;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 
 import com.biit.form.result.FormResult;
-import com.biit.form.result.xls.exceptions.InvalidElementException;
+import com.biit.form.result.xls.exceptions.InvalidXlsElementException;
 import com.biit.form.result.xls.logger.XlsExporterLog;
 
 public class FormsAsXls {
@@ -24,7 +24,7 @@ public class FormsAsXls {
 		this.formResults = formResults;
 	}
 
-	protected byte[] createPageXLS() throws InvalidElementException {
+	public byte[] generate() throws InvalidXlsElementException {
 		try {
 			HSSFWorkbook workbook = new HSSFWorkbook();
 
@@ -41,17 +41,17 @@ public class FormsAsXls {
 			}
 		} catch (Exception e) {
 			XlsExporterLog.errorMessage(this.getClass().getName(), e);
+			throw new InvalidXlsElementException(e);
 		}
-		return null;
 	}
 
-	public void createFile(String path) throws IOException, InvalidElementException {
+	public void createFile(String path) throws IOException, InvalidXlsElementException {
 		if (!path.endsWith(".xls")) {
 			path += ".xls";
 		}
 
 		try (FileOutputStream fos = new FileOutputStream(path)) {
-			fos.write(createPageXLS());
+			fos.write(generate());
 		}
 	}
 

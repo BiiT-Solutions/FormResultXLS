@@ -13,7 +13,7 @@ import org.junit.Assert;
 import org.testng.annotations.Test;
 
 import com.biit.form.result.FormResult;
-import com.biit.form.result.xls.exceptions.InvalidElementException;
+import com.biit.form.result.xls.exceptions.InvalidXlsElementException;
 
 @Test(groups = { "convertXls" })
 public class XlsTest {
@@ -21,7 +21,7 @@ public class XlsTest {
 	private final static String FORM_AS_JSON_2 = "Emin Formulario On-line 2.json";
 
 	@Test
-	public void createXlsFile() throws IOException, URISyntaxException, DocumentException, InvalidElementException {
+	public void createXlsFile() throws IOException, URISyntaxException, DocumentException, InvalidXlsElementException {
 		// Load form from json file in resources.
 		String text = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource(FORM_AS_JSON).toURI())));
 		FormResult form = FormResult.fromJson(text);
@@ -33,7 +33,7 @@ public class XlsTest {
 	}
 
 	@Test
-	public void multipleXlsFile() throws IOException, URISyntaxException, DocumentException, InvalidElementException {
+	public void multipleXlsFile() throws IOException, URISyntaxException, DocumentException, InvalidXlsElementException {
 		List<FormResult> formResults = new ArrayList<>();
 		// Load form from json file in resources.
 		String text = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource(FORM_AS_JSON).toURI())));

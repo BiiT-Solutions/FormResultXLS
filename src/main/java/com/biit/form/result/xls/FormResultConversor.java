@@ -21,7 +21,7 @@ import org.apache.poi.ss.usermodel.VerticalAlignment;
 
 import com.biit.form.result.FormResult;
 import com.biit.form.result.QuestionWithValueResult;
-import com.biit.form.result.xls.exceptions.InvalidElementException;
+import com.biit.form.result.xls.exceptions.InvalidXlsElementException;
 
 public class FormResultConversor {
 	private final static String SHEET_TITLE = "Survey";
@@ -39,7 +39,7 @@ public class FormResultConversor {
 	private HSSFCellStyle titleStyle = null;
 	private HSSFCellStyle answerStyle = null;
 
-	public void createElementPdfStructure(HSSFWorkbook workbook, List<FormResult> formResults) throws InvalidElementException {
+	public void createElementPdfStructure(HSSFWorkbook workbook, List<FormResult> formResults) throws InvalidXlsElementException {
 		HSSFSheet sheet = workbook.createSheet(SHEET_TITLE);
 		sheet.setDefaultRowHeight((short) (20 * ANSWER_LABEL_FONT_SIZE * 1.5));
 
