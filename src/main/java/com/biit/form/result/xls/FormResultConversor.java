@@ -41,13 +41,14 @@ public class FormResultConversor {
 
 	public void createElementPdfStructure(HSSFWorkbook workbook, List<FormResult> formResults) throws InvalidElementException {
 		HSSFSheet sheet = workbook.createSheet(SHEET_TITLE);
+		sheet.setDefaultRowHeight((short) (20 * ANSWER_LABEL_FONT_SIZE * 1.5));
 
 		// Create title
 		createTitle(workbook, sheet, formResults);
 		// Create answer rows
 		for (int i = 0; i < formResults.size(); i++) {
 			for (QuestionWithValueResult child : formResults.get(i).getAllChildrenInHierarchy(QuestionWithValueResult.class)) {
-				createRow(sheet, child, i + 1);
+				createRow(workbook, sheet, child, i + 1);
 			}
 			sheet.autoSizeColumn(getFormResultColumn(i + 1));
 		}
@@ -60,7 +61,7 @@ public class FormResultConversor {
 		titleRow.createCell(QUESTION_LABEL_COLUMN).setCellValue(QUESTION_LABEL_TITLE);
 		titleRow.getCell(QUESTION_LABEL_COLUMN).setCellStyle(getTitleStyle(workbook));
 		// sheet.autoSizeColumn(QUESTION_LABEL_COLUMN);
-		sheet.setColumnWidth(QUESTION_LABEL_COLUMN, 20000);
+		sheet.setColumnWidth(QUESTION_LABEL_COLUMN, 256 * 50);
 
 		for (int i = 0; i < forms.size(); i++) {
 			titleRow.createCell(QUESTION_LABEL_COLUMN + i + 1).setCellValue(forms.get(i).getName());
@@ -70,8 +71,8 @@ public class FormResultConversor {
 		}
 	}
 
-	private void createRow(HSSFSheet sheet, QuestionWithValueResult question, int formNumber) {
-		HSSFRow questionRow = getQuestionRow(sheet, question);
+	private void createRow(HSSFWorkbook workbook, HSSFSheet sheet, QuestionWithValueResult question, int formNumber) {
+		HSSFRow questionRow = getQuestionRow(workbook, sheet, question);
 		questionRow.createCell(getFormResultColumn(formNumber)).setCellValue(getAnswersText(question));
 	}
 
@@ -93,10 +94,11 @@ public class FormResultConversor {
 		return stringBuilder.toString();
 	}
 
-	private HSSFRow getQuestionRow(HSSFSheet sheet, QuestionWithValueResult question) {
+	private HSSFRow getQuestionRow(HSSFWorkbook workbook, HSSFSheet sheet, QuestionWithValueResult question) {
 		if (questionRow.get(question.getXPath()) == null) {
 			questionRow.put(question.getXPath(), sheet.createRow(getQuestionRowNumber(question)));
 			questionRow.get(question.getXPath()).createCell(QUESTION_LABEL_COLUMN).setCellValue(question.getLabel());
+			questionRow.get(question.getXPath()).getCell(QUESTION_LABEL_COLUMN).setCellStyle(getAnswerLabelsStyle(workbook));
 		}
 		return questionRow.get(question.getXPath());
 	}
