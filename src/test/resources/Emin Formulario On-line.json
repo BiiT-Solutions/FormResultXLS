@@ -1,0 +1,1034 @@
+{
+  "class": "com.biit.form.result.FormResult",
+  "comparationId": "8a170710-0903-4fb5-9fef-813420fb6686",
+  "creationTime": "Jan 16, 2019 4:23:14 PM",
+  "updateTime": "Jan 16, 2019 4:23:14 PM",
+  "name": "form",
+  "label": "Emin Formulario On-line",
+  "updatedBy": 0,
+  "version": 2,
+  "organizationId": 61920,
+  "children": [
+    {
+      "class": "com.biit.form.result.CategoryResult",
+      "comparationId": "a708cda9-010a-41d6-ab03-1b262afa8706",
+      "creationTime": "Dec 21, 2018 4:23:30 PM",
+      "updateTime": "Jan 14, 2019 12:40:11 PM",
+      "name": "developer",
+      "label": "Promotor",
+      "children": [
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "9d00c887-7aa1-4233-ae1f-55f418acbcf7",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 14, 2018 11:34:04 AM",
+          "name": "name",
+          "label": "Nombre",
+          "children": [],
+          "values": [
+            "Jorge Hortelano"
+          ],
+          "answerLabels": [
+            "Jorge Hortelano"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "16f7c4bd-bbe7-476c-91d8-ad5484c123c7",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 14, 2018 11:34:23 AM",
+          "name": "user_id",
+          "label": "CIF",
+          "children": [],
+          "values": [
+            "456789A"
+          ],
+          "answerLabels": [
+            "456789A"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "44999a72-bff9-4426-bb19-9d8b76501456",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 14, 2018 11:34:42 AM",
+          "name": "email",
+          "label": "Email",
+          "children": [],
+          "values": [
+            "jhortelano@biit-solutions.com"
+          ],
+          "answerLabels": [
+            "jhortelano@biit-solutions.com"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "17885ba9-935a-4891-8f3b-08604b6df3e9",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 14, 2018 11:35:05 AM",
+          "name": "phone_number",
+          "label": "Teléfono",
+          "children": [],
+          "values": [
+            "+346987569"
+          ],
+          "answerLabels": [
+            "+346987569"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "b8737578-e7d7-45d4-b21e-08db722fba15",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 14, 2018 11:35:18 AM",
+          "name": "address",
+          "label": "Dirección",
+          "children": [],
+          "values": [
+            "C/ Calle 48, 15 - A"
+          ],
+          "answerLabels": [
+            "C/ Calle 48, 15 - A"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "072ed307-67a1-4e13-bd99-5c2151744653",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 14, 2018 11:35:28 AM",
+          "name": "city",
+          "label": "Ciudad",
+          "children": [],
+          "values": [
+            "Valencia"
+          ],
+          "answerLabels": [
+            "Valencia"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "80c51405-99dc-48ca-9ad3-8a7af401d0cb",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:11 PM",
+          "name": "region",
+          "label": "Provincia",
+          "children": [],
+          "values": [
+            "valencia"
+          ],
+          "answerLabels": [
+            "Valencia"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "e02ab8f5-00a5-4494-a427-02929040c76a",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 14, 2018 12:34:08 PM",
+          "name": "postal_code",
+          "label": "Código postal",
+          "children": [],
+          "values": [
+            "46002"
+          ],
+          "answerLabels": [
+            "46002"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.biit.form.result.CategoryResult",
+      "comparationId": "a07184cc-fefd-4a57-b387-2b453c6f1550",
+      "creationTime": "Dec 21, 2018 4:23:30 PM",
+      "updateTime": "Jan 14, 2019 12:40:19 PM",
+      "name": "project",
+      "label": "Proyecto",
+      "children": [
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "f2792ec9-a30a-415d-9cff-8c87db18ab19",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 10:32:23 AM",
+          "name": "project_name",
+          "label": "Nombre promoción",
+          "children": [],
+          "values": [
+            "La Promoción a Hacer"
+          ],
+          "answerLabels": [
+            "La Promoción a Hacer"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "01cdc25d-7b29-49f7-90ed-483a0d38fc3e",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:12 PM",
+          "name": "generation_type",
+          "label": "Tipo de generación",
+          "children": [],
+          "values": [
+            "biogas"
+          ],
+          "answerLabels": [
+            "Biogás"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "bdd35378-e146-44d1-a187-a64ba805c145",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 10:32:23 AM",
+          "name": "power",
+          "label": "Potencia (MWp)",
+          "children": [],
+          "values": [
+            "1233"
+          ],
+          "answerLabels": [
+            "1233"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "f623c49b-a5ff-4946-a30e-cf1ac4969955",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:19 PM",
+          "name": "site_region",
+          "label": "Emplazamiento (Provincia)",
+          "children": [],
+          "values": [
+            "cuenca"
+          ],
+          "answerLabels": [
+            "Cuenca"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "809225b0-c391-41ec-872c-038a0b35c9ea",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 10:32:23 AM",
+          "name": "site_city",
+          "label": "Emplazamiento (Municipio)",
+          "children": [],
+          "values": [
+            "Cuenca"
+          ],
+          "answerLabels": [
+            "Cuenca"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "94eb1a0a-a47b-4ff6-997c-6d221a183eea",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 10:32:23 AM",
+          "name": "site_area",
+          "label": "Emplazamiento (Polígono)",
+          "children": [],
+          "values": [
+            "El Polígono"
+          ],
+          "answerLabels": [
+            "El Polígono"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "bedfe7ca-d63d-4076-92fc-c6bc2bc805f5",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 10:32:23 AM",
+          "name": "site_smallholding",
+          "label": "Emplazamiento (Parcela)",
+          "children": [],
+          "values": [
+            "Parcela XY 56"
+          ],
+          "answerLabels": [
+            "Parcela XY 56"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "f0d06cc3-9160-4d5e-a9b9-ea1e1aefa545",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:11 PM",
+          "name": "site_etrs89",
+          "label": "Emplazamiento (Huso ETRS89)",
+          "children": [],
+          "values": [
+            "31"
+          ],
+          "answerLabels": [
+            "31"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "5f9ab372-1773-4fba-b358-897012b67288",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 10:32:23 AM",
+          "name": "site_x",
+          "label": "Emplazamiento (Coordenada X)",
+          "children": [],
+          "values": [
+            "1258' 8552''"
+          ],
+          "answerLabels": [
+            "1258' 8552''"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "0c6fd9b1-c71c-4e4d-a861-6232ab4191fb",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 10:33:16 AM",
+          "name": "site_y",
+          "label": "Emplazamiento (Coordenada Y)",
+          "children": [],
+          "values": [
+            "1258º 2822'"
+          ],
+          "answerLabels": [
+            "1258º 2822'"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "8a28ad24-e20d-4120-b552-085fe9c7c187",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 2:07:49 PM",
+          "name": "attached_data",
+          "label": "Datos adjuntos",
+          "children": [],
+          "values": [
+            "usuarios.xlsx",
+            "pptp"
+          ],
+          "answerLabels": [
+            "usuarios.xlsx",
+            "pptp"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "58eb25f4-3b80-46b5-89a5-3120974c691a",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:11 PM",
+          "name": "project_status",
+          "label": "Estado del proyecto",
+          "children": [],
+          "values": [
+            "basic_project"
+          ],
+          "answerLabels": [
+            "Proyecto básico"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "870e3f49-2b73-4884-b7d1-f62b53a81d97",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 21, 2018 1:58:24 PM",
+          "name": "attached_files",
+          "label": "Archivos adjuntos",
+          "children": [],
+          "values": [
+            "Emin.pdf",
+            "pptp"
+          ],
+          "answerLabels": [
+            "Emin.pdf",
+            "pptp"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.biit.form.result.CategoryResult",
+      "comparationId": "c8eb37c2-1237-4f1a-bb5b-6e5253440877",
+      "creationTime": "Dec 21, 2018 4:23:30 PM",
+      "updateTime": "Jan 14, 2019 12:40:23 PM",
+      "name": "guarantee",
+      "label": "Aval",
+      "children": [
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "ecb58da2-f702-44ae-8b5d-0493632e1212",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:11 PM",
+          "name": "guarantee_deposit",
+          "label": "Aval depositado",
+          "children": [],
+          "values": [
+            "yes"
+          ],
+          "answerLabels": [
+            "Si"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "9902d18b-67fe-4860-ad1d-d8f45d4d100d",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 14, 2018 11:51:09 AM",
+          "name": "guarantee_date",
+          "label": "Fecha depósito del aval",
+          "children": [],
+          "values": [
+            "2019-01-04"
+          ],
+          "answerLabels": [
+            "2019-01-04"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "e5ef6473-df63-4bc7-befd-1c6ad04275ce",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 10:34:00 AM",
+          "name": "guarantee_amount",
+          "label": "Cuantía del aval",
+          "children": [],
+          "values": [
+            "50000"
+          ],
+          "answerLabels": [
+            "50000"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "86bd5902-bad3-43fa-bd57-93cff457e025",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 11:25:33 AM",
+          "name": "guarantee_copy",
+          "label": "Copia del aval",
+          "children": [],
+          "values": [
+            "Emin.pdf"
+          ],
+          "answerLabels": [
+            "Emin.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.biit.form.result.CategoryResult",
+      "comparationId": "7354f8f5-9ec1-4ff6-8a5d-7b62dd48cd71",
+      "creationTime": "Dec 21, 2018 4:23:30 PM",
+      "updateTime": "Jan 14, 2019 12:40:35 PM",
+      "name": "ambient",
+      "label": "Ambiental",
+      "children": [
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "05d27b7a-1b92-45c5-8844-1241c5b947aa",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:11 PM",
+          "name": "ambient_process",
+          "label": "¿Ha realizado algún trámite medioambiental relacionado con el proyecto?",
+          "children": [],
+          "values": [
+            "yes"
+          ],
+          "answerLabels": [
+            "Si"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.RepeatableGroupResult",
+          "comparationId": "b029e754-89f9-4f4c-adc4-94541843cec0",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:29 PM",
+          "name": "evaluation",
+          "label": "Evaluation",
+          "repeatable": false,
+          "children": [
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "89b7e4b7-556f-46f9-94c7-7a9fa0814cf5",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Jan 14, 2019 12:40:11 PM",
+              "name": "phase",
+              "label": "¿En qué fase de evaluación ambiental se encuentra su proyecto? Marque solamente la opción que más se adapte al estado actual de su tramitación ambiental (la más reciente)",
+              "children": [],
+              "values": [
+                "starting_documentation"
+              ],
+              "answerLabels": [
+                "Documento de inicio"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "11fb26f7-4c77-4ce4-a8e7-20dce60a583f",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:42:08 PM",
+              "name": "presentation_date",
+              "label": "Fecha de presentación",
+              "children": [],
+              "values": [
+                "2019-01-12"
+              ],
+              "answerLabels": [
+                "2019-01-12"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "0cbdac45-1c6c-4a3d-aafc-80749fabdd62",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:42:08 PM",
+              "name": "attached_files",
+              "label": "Documentación aportada",
+              "children": [],
+              "values": [
+                "pptp"
+              ],
+              "answerLabels": [
+                "pptp"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "56cd5019-91b2-4251-9d1c-a02dd216df5b",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Jan 14, 2019 12:40:11 PM",
+              "name": "administration_answer",
+              "label": "Existe respuesta por parte de la administración",
+              "children": [],
+              "values": [
+                "yes"
+              ],
+              "answerLabels": [
+                "Si"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "ba5cc2f3-cd96-4763-b78e-1c6b4bff8df1",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:51:54 PM",
+              "name": "answer_date",
+              "label": "Fecha de respuesta de la administración",
+              "children": [],
+              "values": [
+                "2019-01-09"
+              ],
+              "answerLabels": [
+                "2019-01-09"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "bc01b2e8-f66e-4e33-a7d3-5fa26e1d166a",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:42:08 PM",
+              "name": "attached_notifications",
+              "label": "Notificación recibida",
+              "children": [],
+              "values": [
+                "pptp"
+              ],
+              "answerLabels": [
+                "pptp"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.biit.form.result.CategoryResult",
+      "comparationId": "3550cbf6-9484-468f-986f-a9f5a8d7f897",
+      "creationTime": "Dec 21, 2018 4:23:30 PM",
+      "updateTime": "Jan 14, 2019 12:40:59 PM",
+      "name": "urban_planning",
+      "label": "Urbanismo",
+      "children": [
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "f8eba791-80bb-4451-8c74-3fbb2e0328d4",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 18, 2018 5:11:52 PM",
+          "name": "info_urban",
+          "label": "¿En qué fase se encuentra la tramitación urbanística de su promoción? Marque la opción u opciones (varias) que más se adapte al estado actual de su tramitación urbanística",
+          "children": [],
+          "values": [
+            null
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "849dc64c-e7e4-4ef9-abe4-080f8d51707e",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:39 PM",
+          "name": "phase",
+          "label": "Fase",
+          "children": [],
+          "values": [
+            "urban_compatibility",
+            "special_plan"
+          ],
+          "answerLabels": [
+            "Solicitud de compatibilidad urbanística",
+            "Plan Especial"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.RepeatableGroupResult",
+          "comparationId": "4f52bbcb-f7da-4987-8a81-fae347527599",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:43 PM",
+          "name": "urban_compatibility",
+          "label": "Solicitud de compatibilidad urbanística",
+          "repeatable": false,
+          "children": [
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "47826d7b-5a27-43a1-aa6a-e22b619b69c6",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:01:50 PM",
+              "name": "presentation_date",
+              "label": "Fecha de presentación",
+              "children": [],
+              "values": [
+                "2019-01-09"
+              ],
+              "answerLabels": [
+                "2019-01-09"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "10d23ffc-0f97-4043-a67c-1a492e60c703",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:01:50 PM",
+              "name": "documentation",
+              "label": "Documentación aportada",
+              "children": [],
+              "values": [
+                "pptp"
+              ],
+              "answerLabels": [
+                "pptp"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "e02c010f-c4a1-4d04-aace-f5a07c24acce",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Jan 14, 2019 12:40:11 PM",
+              "name": "administration_answer",
+              "label": "Existe respuesta por parte de la administración",
+              "children": [],
+              "values": [
+                "no"
+              ],
+              "answerLabels": [
+                "No"
+              ]
+            }
+          ]
+        },
+        {
+          "class": "com.biit.form.result.RepeatableGroupResult",
+          "comparationId": "cfa9d847-1517-4d4c-9bbb-8f96878570a7",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:48 PM",
+          "name": "special_plan",
+          "label": "Plan Especial",
+          "repeatable": false,
+          "children": [
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "d3307928-7ae7-4a51-8059-f01d165e1f79",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:02:28 PM",
+              "name": "presentation_date",
+              "label": "Fecha de presentación",
+              "children": [],
+              "values": [
+                "2019-01-04"
+              ],
+              "answerLabels": [
+                "2019-01-04"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "866da9fc-beb9-4b16-9e85-95150d3eebf1",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:02:28 PM",
+              "name": "documentation",
+              "label": "Documentación aportada",
+              "children": [],
+              "values": [
+                "pptp"
+              ],
+              "answerLabels": [
+                "pptp"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "3a023966-6015-4be0-94e2-e744ba340ea0",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Jan 14, 2019 12:40:11 PM",
+              "name": "administration_answer",
+              "label": "Existe respuesta por parte de la administración",
+              "children": [],
+              "values": [
+                "yes"
+              ],
+              "answerLabels": [
+                "Si"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "a1a04586-944e-4634-abe1-d17fa6ac8be3",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:02:28 PM",
+              "name": "answer_date",
+              "label": "Fecha de respuesta de la administración",
+              "children": [],
+              "values": [
+                "2019-01-04"
+              ],
+              "answerLabels": [
+                "2019-01-04"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "053ac9ea-b8f0-43ec-81f2-0150b88e6ae6",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:52:17 PM",
+              "name": "answer_files",
+              "label": "Notificación Recibida",
+              "children": [],
+              "values": [
+                "pptp"
+              ],
+              "answerLabels": [
+                "pptp"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.biit.form.result.CategoryResult",
+      "comparationId": "5e71189e-9dd7-4716-b16c-57f6ecae98d7",
+      "creationTime": "Dec 21, 2018 4:23:30 PM",
+      "updateTime": "Jan 14, 2019 12:41:16 PM",
+      "name": "authorizations",
+      "label": "Autorizaciones",
+      "children": [
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "90b08511-a393-4983-b2dc-114d70775338",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 18, 2018 5:11:56 PM",
+          "name": "authorizations_info",
+          "label": "¿En qué fase se encuentra la tramitación de autorización de su promoción? Marque la opción u opciones (varias) que más se adapte al estado actual de su tramitación",
+          "children": [],
+          "values": [
+            null
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "0d4da3b2-de35-4436-9d9b-fd9945f55630",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:41:02 PM",
+          "name": "phase",
+          "label": "Fase",
+          "children": [],
+          "values": [
+            "construction_authorization"
+          ],
+          "answerLabels": [
+            "Autorización Administrativa para la construcción"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.RepeatableGroupResult",
+          "comparationId": "14f62c81-1089-473f-b097-ad7d59c7a2b8",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:41:08 PM",
+          "name": "construction_authorization",
+          "label": "Autorización Administrativa para la construcción",
+          "repeatable": false,
+          "children": [
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "b946948c-40e6-415a-9b99-46fb5c3180aa",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:10:51 PM",
+              "name": "presentation_date",
+              "label": "Fecha de presentación",
+              "children": [],
+              "values": [
+                "2019-01-09"
+              ],
+              "answerLabels": [
+                "2019-01-09"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "0f577083-f12d-429a-b981-798ab150ca70",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 20, 2018 12:10:51 PM",
+              "name": "documentation",
+              "label": "Documentación aportada",
+              "children": [],
+              "values": [
+                "pptp"
+              ],
+              "answerLabels": [
+                "pptp"
+              ]
+            },
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "f96d8b09-025d-457b-bc27-630ac0b0727e",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Jan 14, 2019 12:40:11 PM",
+              "name": "administration_answer",
+              "label": "Existe respuesta por parte de la administración",
+              "children": [],
+              "values": [
+                "no"
+              ],
+              "answerLabels": [
+                "No"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.biit.form.result.CategoryResult",
+      "comparationId": "57946915-6e43-4afe-b0d3-73ca74df190a",
+      "creationTime": "Dec 21, 2018 4:23:30 PM",
+      "updateTime": "Jan 14, 2019 12:40:11 PM",
+      "name": "terrain",
+      "label": "Terrenos",
+      "children": [
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "ccee515a-5683-4566-9bea-0613d327ff1b",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 18, 2018 5:25:02 PM",
+          "name": "info_terrains",
+          "label": "Marque en qué régimen dispone de los terrenos necesarios para la promoción y aporte la documentación justificativa indicada (sólo una opción)",
+          "children": [],
+          "values": [
+            null
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "c09088a1-433d-4acb-8aff-0483dc008b85",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:11 PM",
+          "name": "terrain_availability",
+          "label": "Tipo de disponibilidad de terrenos",
+          "children": [],
+          "values": [
+            "property"
+          ],
+          "answerLabels": [
+            "En propiedad"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.RepeatableGroupResult",
+          "comparationId": "d85b31b2-c462-403b-ab4c-71b5340232a4",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:11 PM",
+          "name": "property",
+          "label": "En propiedad",
+          "repeatable": false,
+          "children": [
+            {
+              "class": "com.biit.form.result.QuestionWithValueResult",
+              "comparationId": "38394f66-8fd4-4549-a039-bb6e9b422121",
+              "creationTime": "Dec 21, 2018 4:23:30 PM",
+              "updateTime": "Dec 21, 2018 2:06:47 PM",
+              "name": "attached_files",
+              "label": "Documentación aportada",
+              "children": [],
+              "values": [
+                "pptp"
+              ],
+              "answerLabels": [
+                "pptp"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": "com.biit.form.result.CategoryResult",
+      "comparationId": "db59ac02-2641-4877-a7c6-5b1677203a88",
+      "creationTime": "Dec 21, 2018 4:23:30 PM",
+      "updateTime": "Jan 14, 2019 12:40:11 PM",
+      "name": "evacuation",
+      "label": "Evacuación",
+      "children": [
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "2d19b883-2615-41e0-aa3d-994f87906040",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:11 PM",
+          "name": "evacuation_type",
+          "label": "Tipo de evacuación",
+          "children": [],
+          "values": [
+            "transport_network"
+          ],
+          "answerLabels": [
+            "Red de transporte"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "bf04bbaa-077f-4c9f-8e68-d9aee6f1d170",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 10:43:29 AM",
+          "name": "network_name",
+          "label": "Nombre Nudo de la Red de Transporte",
+          "children": [],
+          "values": [
+            "El Nudo"
+          ],
+          "answerLabels": [
+            "El Nudo"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "6cb2f73e-07d9-4c11-acc5-1b1eef8fea14",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 8, 2019 4:14:46 PM",
+          "name": "evacuation_distance",
+          "label": "Distancia desde Generación a Evacuación (Km)",
+          "children": [],
+          "values": [
+            "1000"
+          ],
+          "answerLabels": [
+            "1000"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "f636855c-7ca1-433f-a590-9481df9ddf97",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:11 PM",
+          "name": "etrs89_use",
+          "label": "Indicar Huso ETRS89",
+          "children": [],
+          "values": [
+            "31"
+          ],
+          "answerLabels": [
+            "31"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "44a9dc8d-df2b-432e-a46f-340c1e1ee9ac",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 21, 2018 3:42:34 PM",
+          "name": "anexed_files",
+          "label": "Archivos Adjuntos",
+          "children": [],
+          "values": [
+            "update_sql_names_2.txt",
+            "Emin.pdf",
+            "usuarios.xlsx"
+          ],
+          "answerLabels": [
+            "update_sql_names_2.txt",
+            "Emin.pdf",
+            "usuarios.xlsx"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "2c5957f0-1785-4d7b-92f6-2857e24cfc9e",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:11 PM",
+          "name": "request",
+          "label": "¿Ha realizado la tramitación correspondiente a la solicitud de punto de acceso?",
+          "children": [],
+          "values": [
+            "no"
+          ],
+          "answerLabels": [
+            "No"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "3f8f8893-be35-4175-96a6-c0f50d449dce",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Jan 14, 2019 12:40:11 PM",
+          "name": "exists_answer",
+          "label": "¿Existe respuesta por parte del órgano competente?",
+          "children": [],
+          "values": [
+            "yes"
+          ],
+          "answerLabels": [
+            "Si"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "2dac3885-1e5a-46b0-8b13-9c4ec9b011a1",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 3:32:21 PM",
+          "name": "answer_date",
+          "label": "Fecha de respuesta",
+          "children": [],
+          "values": [
+            "2019-01-09"
+          ],
+          "answerLabels": [
+            "2019-01-09"
+          ]
+        },
+        {
+          "class": "com.biit.form.result.QuestionWithValueResult",
+          "comparationId": "e990210e-a764-45fa-83da-fbe2b7289e20",
+          "creationTime": "Dec 21, 2018 4:23:30 PM",
+          "updateTime": "Dec 20, 2018 3:32:57 PM",
+          "name": "answer_files",
+          "label": "Notificación Recibida",
+          "children": [],
+          "values": [
+            "pptp"
+          ],
+          "answerLabels": [
+            "pptp"
+          ]
+        }
+      ]
+    }
+  ]
+}
