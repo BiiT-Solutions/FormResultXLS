@@ -5,6 +5,8 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
 
 import org.dom4j.DocumentException;
 import org.junit.Assert;
@@ -16,6 +18,7 @@ import com.biit.form.result.xls.exceptions.InvalidElementException;
 @Test(groups = { "convertXls" })
 public class XlsTest {
 	private final static String FORM_AS_JSON = "Emin Formulario On-line.json";
+	private final static String FORM_AS_JSON_2 = "Emin Formulario On-line 2.json";
 
 	@Test
 	public void createXlsFile() throws IOException, URISyntaxException, DocumentException, InvalidElementException {
@@ -25,7 +28,26 @@ public class XlsTest {
 		Assert.assertNotNull(form);
 
 		// Convert to xls.
-		FormAsXls xlsDocument = new FormAsXls(form);
-		xlsDocument.createFile(System.getProperty("java.io.tmpdir") + File.separator + "XlsTest.xls");
+		FormsAsXls xlsDocument = new FormsAsXls(form);
+		xlsDocument.createFile(System.getProperty("java.io.tmpdir") + File.separator + "xlsTest.xls");
+	}
+
+	@Test
+	public void multipleXlsFile() throws IOException, URISyntaxException, DocumentException, InvalidElementException {
+		List<FormResult> formResults = new ArrayList<>();
+		// Load form from json file in resources.
+		String text = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource(FORM_AS_JSON).toURI())));
+		FormResult form = FormResult.fromJson(text);
+		Assert.assertNotNull(form);
+		formResults.add(form);
+
+		text = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource(FORM_AS_JSON_2).toURI())));
+		form = FormResult.fromJson(text);
+		Assert.assertNotNull(form);
+		formResults.add(form);
+
+		// Convert to xls.
+		FormsAsXls xlsDocument = new FormsAsXls(formResults);
+		xlsDocument.createFile(System.getProperty("java.io.tmpdir") + File.separator + "multipleXlsTest.xls");
 	}
 }
