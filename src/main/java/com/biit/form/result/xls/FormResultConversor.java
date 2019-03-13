@@ -50,10 +50,18 @@ public class FormResultConversor {
 			for (QuestionWithValueResult child : formResults.get(i).getAllChildrenInHierarchy(QuestionWithValueResult.class)) {
 				createRow(workbook, sheet, child, i + 1);
 			}
-			sheet.autoSizeColumn(getFormResultColumn(i + 1));
+			try {
+				sheet.autoSizeColumn(getFormResultColumn(i + 1));
+			} catch (NullPointerException e) {
+				// Font not available.
+			}
 		}
 
-		sheet.autoSizeColumn(QUESTION_LABEL_COLUMN);
+		try {
+			sheet.autoSizeColumn(QUESTION_LABEL_COLUMN);
+		} catch (NullPointerException e) {
+			// Font not available.
+		}
 	}
 
 	private void createTitle(HSSFWorkbook workbook, HSSFSheet sheet, List<FormResult> forms, List<String> formHeaders) {
@@ -70,7 +78,11 @@ public class FormResultConversor {
 				titleRow.createCell(QUESTION_LABEL_COLUMN + i + 1).setCellValue(forms.get(i).getName());
 			}
 			titleRow.getCell(QUESTION_LABEL_COLUMN + i + 1).setCellStyle(getTitleStyle(workbook));
-			sheet.autoSizeColumn(QUESTION_LABEL_COLUMN + i + 1);
+			try {
+				sheet.autoSizeColumn(QUESTION_LABEL_COLUMN + i + 1);
+			} catch (NullPointerException e) {
+				// Font not available.
+			}
 			// sheet.setColumnWidth(QUESTION_LABEL_COLUMN + formNumber, 2000);
 		}
 	}
