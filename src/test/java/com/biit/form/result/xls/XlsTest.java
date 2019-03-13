@@ -28,13 +28,14 @@ public class XlsTest {
 		Assert.assertNotNull(form);
 
 		// Convert to xls.
-		FormsAsXls xlsDocument = new FormsAsXls(form);
+		FormsAsXls xlsDocument = new FormsAsXls(form, FORM_AS_JSON);
 		xlsDocument.createFile(System.getProperty("java.io.tmpdir") + File.separator + "xlsTest.xls");
 	}
 
 	@Test
 	public void multipleXlsFile() throws IOException, URISyntaxException, DocumentException, InvalidXlsElementException {
 		List<FormResult> formResults = new ArrayList<>();
+		List<String> formHeaders = new ArrayList<>();
 		// Load form from json file in resources.
 		String text = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource(FORM_AS_JSON).toURI())));
 		FormResult form = FormResult.fromJson(text);
@@ -45,9 +46,12 @@ public class XlsTest {
 		form = FormResult.fromJson(text);
 		Assert.assertNotNull(form);
 		formResults.add(form);
+		
+		formHeaders.add(FORM_AS_JSON);
+		formHeaders.add(FORM_AS_JSON_2);
 
 		// Convert to xls.
-		FormsAsXls xlsDocument = new FormsAsXls(formResults);
+		FormsAsXls xlsDocument = new FormsAsXls(formResults, formHeaders);
 		xlsDocument.createFile(System.getProperty("java.io.tmpdir") + File.separator + "multipleXlsTest.xls");
 	}
 }

@@ -39,12 +39,12 @@ public class FormResultConversor {
 	private HSSFCellStyle titleStyle = null;
 	private HSSFCellStyle answerStyle = null;
 
-	public void createElementPdfStructure(HSSFWorkbook workbook, List<FormResult> formResults) throws InvalidXlsElementException {
+	public void createXlsSheet(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) throws InvalidXlsElementException {
 		HSSFSheet sheet = workbook.createSheet(SHEET_TITLE);
 		sheet.setDefaultRowHeight((short) (20 * ANSWER_LABEL_FONT_SIZE * 1.5));
 
 		// Create title
-		createTitle(workbook, sheet, formResults);
+		createTitle(workbook, sheet, formResults, formHeaders);
 		// Create answer rows
 		for (int i = 0; i < formResults.size(); i++) {
 			for (QuestionWithValueResult child : formResults.get(i).getAllChildrenInHierarchy(QuestionWithValueResult.class)) {
@@ -56,7 +56,7 @@ public class FormResultConversor {
 		sheet.autoSizeColumn(QUESTION_LABEL_COLUMN);
 	}
 
-	private void createTitle(HSSFWorkbook workbook, HSSFSheet sheet, List<FormResult> forms) {
+	private void createTitle(HSSFWorkbook workbook, HSSFSheet sheet, List<FormResult> forms, List<String> formHeaders) {
 		HSSFRow titleRow = sheet.createRow(TITLE_ROW);
 		titleRow.createCell(QUESTION_LABEL_COLUMN).setCellValue(QUESTION_LABEL_TITLE);
 		titleRow.getCell(QUESTION_LABEL_COLUMN).setCellStyle(getTitleStyle(workbook));
@@ -64,7 +64,11 @@ public class FormResultConversor {
 		sheet.setColumnWidth(QUESTION_LABEL_COLUMN, 256 * 50);
 
 		for (int i = 0; i < forms.size(); i++) {
-			titleRow.createCell(QUESTION_LABEL_COLUMN + i + 1).setCellValue(forms.get(i).getName());
+			if (i < formHeaders.size()) {
+				titleRow.createCell(QUESTION_LABEL_COLUMN + i + 1).setCellValue(formHeaders.get(i));
+			} else {
+				titleRow.createCell(QUESTION_LABEL_COLUMN + i + 1).setCellValue(forms.get(i).getName());
+			}
 			titleRow.getCell(QUESTION_LABEL_COLUMN + i + 1).setCellStyle(getTitleStyle(workbook));
 			sheet.autoSizeColumn(QUESTION_LABEL_COLUMN + i + 1);
 			// sheet.setColumnWidth(QUESTION_LABEL_COLUMN + formNumber, 2000);

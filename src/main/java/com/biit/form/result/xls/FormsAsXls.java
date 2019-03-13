@@ -14,21 +14,25 @@ import com.biit.form.result.xls.logger.XlsExporterLog;
 
 public class FormsAsXls {
 	private List<FormResult> formResults;
+	private List<String> formHeaders;
 
-	public FormsAsXls(FormResult formResult) {
+	public FormsAsXls(FormResult formResult, String formHeader) {
 		this.formResults = new ArrayList<>();
 		formResults.add(formResult);
+		this.formHeaders = new ArrayList<>();
+		formHeaders.add(formHeader);
 	}
 
-	public FormsAsXls(List<FormResult> formResults) {
+	public FormsAsXls(List<FormResult> formResults, List<String> formHeaders) {
 		this.formResults = formResults;
+		this.formHeaders = formHeaders;
 	}
 
 	public byte[] generate() throws InvalidXlsElementException {
 		try {
 			HSSFWorkbook workbook = new HSSFWorkbook();
 
-			new FormResultConversor().createElementPdfStructure(workbook, formResults);
+			new FormResultConversor().createXlsSheet(workbook, formResults, formHeaders);
 
 			ByteArrayOutputStream fileOut = new ByteArrayOutputStream();
 			workbook.write(fileOut);
