@@ -32,7 +32,7 @@ public class FormsAsXls {
 		try {
 			HSSFWorkbook workbook = new HSSFWorkbook();
 
-			new FormResultConversor().createXlsSheet(workbook, formResults, formHeaders);
+			new FormResultConversor().createXlsDocument(workbook, formResults, formHeaders);
 
 			ByteArrayOutputStream fileOut = new ByteArrayOutputStream();
 			workbook.write(fileOut);

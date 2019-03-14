@@ -19,12 +19,12 @@ import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.poi.ss.usermodel.IndexedColors;
 import org.apache.poi.ss.usermodel.VerticalAlignment;
 
+import com.biit.form.result.CategoryResult;
 import com.biit.form.result.FormResult;
 import com.biit.form.result.QuestionWithValueResult;
 import com.biit.form.result.xls.exceptions.InvalidXlsElementException;
 
 public class FormResultConversor {
-	private final static String SHEET_TITLE = "Survey";
 	private final static String QUESTION_LABEL_TITLE = "Question";
 	private final static int TITLE_FONT_SIZE = 14;
 	private final static int ANSWER_LABEL_FONT_SIZE = 12;
@@ -33,35 +33,42 @@ public class FormResultConversor {
 	private final static int TITLE_ROW = 1;
 	private final static String ANSWER_SEPARATOR = ", ";
 
-	private Map<String, Integer> questionRowNumber = new HashMap<>();
+	private Map<String, Map<String, Integer>> questionRowNumber = new HashMap<>();
 	private Map<String, HSSFRow> questionRow = new HashMap<>();
+	private Map<String, HSSFSheet> categorySheet = new HashMap<>();
 
 	private HSSFCellStyle titleStyle = null;
 	private HSSFCellStyle answerStyle = null;
 
-	public void createXlsSheet(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) throws InvalidXlsElementException {
-		HSSFSheet sheet = workbook.createSheet(SHEET_TITLE);
-		sheet.setDefaultRowHeight((short) (20 * ANSWER_LABEL_FONT_SIZE * 1.5));
-
-		// Create title
-		createTitle(workbook, sheet, formResults, formHeaders);
-		// Create answer rows
+	public void createXlsDocument(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) throws InvalidXlsElementException {
 		for (int i = 0; i < formResults.size(); i++) {
-			for (QuestionWithValueResult child : formResults.get(i).getAllChildrenInHierarchy(QuestionWithValueResult.class)) {
-				createRow(workbook, sheet, child, i + 1);
-			}
-			try {
-				sheet.autoSizeColumn(getFormResultColumn(i + 1));
-			} catch (NullPointerException e) {
-				// Font not available.
-			}
-		}
+			for (CategoryResult category : formResults.get(i).getAllChildrenInHierarchy(CategoryResult.class)) {
+				HSSFSheet sheet = getSheet(workbook, category);
 
-		try {
-			sheet.autoSizeColumn(QUESTION_LABEL_COLUMN);
-		} catch (NullPointerException e) {
-			// Font not available.
+				// Create title
+				createTitle(workbook, sheet, formResults, formHeaders);
+
+				// Create answer rows
+				for (QuestionWithValueResult child : category.getAllChildrenInHierarchy(QuestionWithValueResult.class)) {
+					createRow(workbook, sheet, category, child, i + 1);
+				}
+				try {
+					sheet.autoSizeColumn(getFormResultColumn(i + 1));
+					sheet.autoSizeColumn(QUESTION_LABEL_COLUMN);
+				} catch (NullPointerException e) {
+					// Font not available.
+				}
+			}
 		}
+	}
+
+	private HSSFSheet getSheet(HSSFWorkbook workbook, CategoryResult category) {
+		if (categorySheet.get(category.getName()) == null) {
+			HSSFSheet sheet = workbook.createSheet(category.getLabel());
+			sheet.setDefaultRowHeight((short) (20 * ANSWER_LABEL_FONT_SIZE * 1.5));
+			categorySheet.put(category.getName(), sheet);
+		}
+		return categorySheet.get(category.getName());
 	}
 
 	private void createTitle(HSSFWorkbook workbook, HSSFSheet sheet, List<FormResult> forms, List<String> formHeaders) {
@@ -87,8 +94,8 @@ public class FormResultConversor {
 		}
 	}
 
-	private void createRow(HSSFWorkbook workbook, HSSFSheet sheet, QuestionWithValueResult question, int formNumber) {
-		HSSFRow questionRow = getQuestionRow(workbook, sheet, question);
+	private void createRow(HSSFWorkbook workbook, HSSFSheet sheet, CategoryResult category, QuestionWithValueResult question, int formNumber) {
+		HSSFRow questionRow = getQuestionRow(workbook, sheet, category, question);
 		questionRow.createCell(getFormResultColumn(formNumber)).setCellValue(getAnswersText(question));
 	}
 
@@ -110,20 +117,23 @@ public class FormResultConversor {
 		return stringBuilder.toString();
 	}
 
-	private HSSFRow getQuestionRow(HSSFWorkbook workbook, HSSFSheet sheet, QuestionWithValueResult question) {
+	private HSSFRow getQuestionRow(HSSFWorkbook workbook, HSSFSheet sheet, CategoryResult category, QuestionWithValueResult question) {
 		if (questionRow.get(question.getXPath()) == null) {
-			questionRow.put(question.getXPath(), sheet.createRow(getQuestionRowNumber(question)));
+			questionRow.put(question.getXPath(), sheet.createRow(getQuestionRowNumber(category, question)));
 			questionRow.get(question.getXPath()).createCell(QUESTION_LABEL_COLUMN).setCellValue(question.getLabel());
 			questionRow.get(question.getXPath()).getCell(QUESTION_LABEL_COLUMN).setCellStyle(getAnswerLabelsStyle(workbook));
 		}
 		return questionRow.get(question.getXPath());
 	}
 
-	private int getQuestionRowNumber(QuestionWithValueResult question) {
-		if (questionRowNumber.get(question.getXPath()) == null) {
-			questionRowNumber.put(question.getXPath(), questionRowNumber.size() + TITLE_ROW + 1);
+	private int getQuestionRowNumber(CategoryResult category, QuestionWithValueResult question) {
+		if (questionRowNumber.get(category.getXPath()) == null) {
+			questionRowNumber.put(category.getXPath(), new HashMap<>());
 		}
-		return questionRowNumber.get(question.getXPath());
+		if (questionRowNumber.get(category.getXPath()).get(question.getXPath()) == null) {
+			questionRowNumber.get(category.getXPath()).put(question.getXPath(), questionRowNumber.get(category.getXPath()).size() + TITLE_ROW + 1);
+		}
+		return questionRowNumber.get(category.getXPath()).get(question.getXPath());
 	}
 
 	private int getFormResultColumn(int formNumber) {
