@@ -9,10 +9,12 @@ import java.util.Map;
 
 import org.apache.poi.hssf.usermodel.HSSFCell;
 import org.apache.poi.hssf.usermodel.HSSFCellStyle;
+import org.apache.poi.hssf.usermodel.HSSFPalette;
 import org.apache.poi.hssf.usermodel.HSSFRow;
 import org.apache.poi.hssf.usermodel.HSSFSheet;
 import org.apache.poi.hssf.usermodel.HSSFWorkbook;
 import org.apache.poi.hssf.util.HSSFColor;
+import org.apache.poi.hssf.util.HSSFColor.HSSFColorPredefined;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.CellType;
@@ -26,6 +28,7 @@ import com.biit.form.result.CategoryResult;
 import com.biit.form.result.FormResult;
 import com.biit.form.result.QuestionWithValueResult;
 import com.biit.form.result.xls.exceptions.InvalidXlsElementException;
+import com.biit.form.result.xls.logger.XlsExporterLog;
 
 public class FormResultConversor {
 	private final static String[] COLUMNS_NAMES = { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U",
@@ -44,8 +47,13 @@ public class FormResultConversor {
 
 	private HSSFCellStyle titleStyle = null;
 	private HSSFCellStyle answerStyle = null;
+	private HSSFCellStyle contentStyle = null;
 
 	public void createXlsDocument(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) throws InvalidXlsElementException {
+		// Override colors
+		setColor(workbook, HSSFColor.HSSFColorPredefined.GREY_50_PERCENT, (byte) 0xA0, (byte) 0xA0, (byte) 0xA0);
+		setColor(workbook, HSSFColor.HSSFColorPredefined.GREY_25_PERCENT, (byte) 0xEE, (byte) 0xEE, (byte) 0xEE);
+
 		createAnswersTables(workbook, formResults, formHeaders);
 
 		createScoreTables(workbook, formResults, formHeaders);
@@ -69,7 +77,9 @@ public class FormResultConversor {
 					scoreRow = sheet.createRow(TITLE_ROW + i + 1);
 				}
 				scoreRow.createCell(getFormScoreValuesColumn(formResults.size(), 1)).setCellValue(CellValues.values()[i].getTag());
+				scoreRow.getCell(getFormScoreValuesColumn(formResults.size(), 1)).setCellStyle(getContentStyle(workbook));
 				scoreRow.createCell(getFormScoreValuesColumn(formResults.size(), 2)).setCellValue(CellValues.values()[i].getScore());
+				scoreRow.getCell(getFormScoreValuesColumn(formResults.size(), 2)).setCellStyle(getContentStyle(workbook));
 			}
 
 			try {
@@ -117,7 +127,7 @@ public class FormResultConversor {
 
 	private String getWeightFormula(CategoryResult category, QuestionWithValueResult question, int totalForms) {
 		int row = getQuestionRowNumber(category, question) + 1;
-		return "SUM(" + COLUMNS_NAMES[totalForms + 3] + row + ", " + COLUMNS_NAMES[totalForms * 2 + 2] + row + ")";
+		return COLUMNS_NAMES[getAverageScoreColumn(totalForms)] + row + "";
 	}
 
 	private String getAverageFormula(CategoryResult category, QuestionWithValueResult question, int totalForms) {
@@ -267,6 +277,7 @@ public class FormResultConversor {
 	private void setCellValue(HSSFWorkbook workbook, HSSFSheet sheet, CategoryResult category, QuestionWithValueResult question, int column, String value) {
 		HSSFRow questionRow = getQuestionRow(workbook, sheet, category, question);
 		questionRow.createCell(column).setCellValue(value);
+		questionRow.getCell(column).setCellStyle(getContentStyle(workbook));
 	}
 
 	private void setCellFormula(HSSFWorkbook workbook, HSSFSheet sheet, CategoryResult category, QuestionWithValueResult question, int column, String formula) {
@@ -274,6 +285,7 @@ public class FormResultConversor {
 		HSSFCell cell = questionRow.createCell(column);
 		cell.setCellType(CellType.FORMULA);
 		cell.setCellFormula(formula);
+		cell.setCellStyle(getContentStyle(workbook));
 	}
 
 	private String getAnswersText(QuestionWithValueResult question) {
@@ -337,10 +349,18 @@ public class FormResultConversor {
 		if (answerStyle == null) {
 			answerStyle = workbook.createCellStyle();
 
+			// Background Color
+			answerStyle.setFillForegroundColor(HSSFColor.HSSFColorPredefined.GREY_25_PERCENT.getIndex());
+			answerStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+
 			// Font
 			Font answerFont = workbook.createFont();
 			answerFont.setFontHeightInPoints((short) ANSWER_LABEL_FONT_SIZE);
 			answerStyle.setFont(answerFont);
+
+			// Border
+			answerStyle.setBorderBottom(BorderStyle.THIN);
+			answerStyle.setBottomBorderColor(IndexedColors.BLACK.getIndex());
 		}
 		return answerStyle;
 	}
@@ -360,7 +380,7 @@ public class FormResultConversor {
 			titleStyle.setTopBorderColor(IndexedColors.BLACK.getIndex());
 
 			// Background Color
-			titleStyle.setFillForegroundColor(HSSFColor.HSSFColorPredefined.LIGHT_BLUE.getIndex());
+			titleStyle.setFillForegroundColor(HSSFColor.HSSFColorPredefined.GREY_50_PERCENT.getIndex());
 			titleStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 
 			// Alignment
@@ -377,6 +397,21 @@ public class FormResultConversor {
 		return titleStyle;
 	}
 
+	private CellStyle getContentStyle(HSSFWorkbook workbook) {
+		if (contentStyle == null) {
+			contentStyle = workbook.createCellStyle();
+
+			// Background Color
+			contentStyle.setFillForegroundColor(HSSFColor.HSSFColorPredefined.GREY_25_PERCENT.getIndex());
+			contentStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
+
+			// Border
+			contentStyle.setBorderBottom(BorderStyle.THIN);
+			contentStyle.setBottomBorderColor(IndexedColors.BLACK.getIndex());
+		}
+		return contentStyle;
+	}
+
 	private Collection<CategoryResult> getUniqueCategories(List<FormResult> formResults) {
 		Map<String, CategoryResult> categories = new HashMap<>();
 		for (FormResult formResult : formResults) {
@@ -387,5 +422,21 @@ public class FormResultConversor {
 			}
 		}
 		return categories.values();
+	}
+
+	private HSSFColor setColor(HSSFWorkbook workbook, HSSFColorPredefined color, byte r, byte g, byte b) {
+		HSSFPalette palette = workbook.getCustomPalette();
+		HSSFColor hssfColor = null;
+		try {
+			hssfColor = palette.findColor(r, g, b);
+			if (hssfColor == null) {
+				palette.setColorAtIndex(color.getIndex(), r, g, b);
+				hssfColor = palette.getColor(color.getIndex());
+			}
+		} catch (Exception e) {
+			XlsExporterLog.errorMessage(this.getClass().getName(), e);
+		}
+
+		return hssfColor;
 	}
 }
