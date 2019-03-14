@@ -1,6 +1,6 @@
 package com.biit.form.result.xls;
 
-public enum CellValues {
+public enum ScoreValues {
 	HIGH("High", "H", 4),
 
 	MEDIUM("Medium", "M", 2),
@@ -15,7 +15,7 @@ public enum CellValues {
 
 	private final String tag;
 
-	private CellValues(String tag, String abbreviature, int score) {
+	private ScoreValues(String tag, String abbreviature, int score) {
 		this.score = score;
 		this.tag = tag;
 		this.abbreviature = abbreviature;

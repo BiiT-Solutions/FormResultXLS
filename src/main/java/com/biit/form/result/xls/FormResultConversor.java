@@ -58,27 +58,58 @@ public class FormResultConversor {
 
 		createScoreTables(workbook, formResults, formHeaders);
 
-		createAverageScore(workbook, formResults, formHeaders);
+		createSummatoryScore(workbook, formResults, formHeaders);
 
 		createWeightScore(workbook, formResults, formHeaders);
 
-		createScorePoints(workbook, formResults);
+		createSummatoryPoints(workbook, formResults);
+
+		createWeightPoints(workbook, formResults);
 	}
 
-	private void createScorePoints(HSSFWorkbook workbook, List<FormResult> formResults) {
+	private void createWeightPoints(HSSFWorkbook workbook, List<FormResult> formResults) {
+		// Create title
+		for (CategoryResult category : getUniqueCategories(formResults)) {
+			HSSFSheet sheet = getSheet(workbook, category);
+			createWeightValuesTitle(workbook, sheet, formResults.size());
+
+			for (int i = 0; i < WeightValues.values().length; i++) {
+				HSSFRow weightRow = sheet.getRow(TITLE_ROW + i + 1);
+				if (weightRow == null) {
+					weightRow = sheet.createRow(TITLE_ROW + i + 1);
+				}
+				weightRow.createCell(getFormWeightValuesColumn(formResults.size(), 1)).setCellValue(WeightValues.values()[i].getWeight());
+				weightRow.getCell(getFormWeightValuesColumn(formResults.size(), 1)).setCellStyle(getContentStyle(workbook));
+				weightRow.createCell(getFormWeightValuesColumn(formResults.size(), 2)).setCellValue(WeightValues.values()[i].getOperator());
+				weightRow.getCell(getFormWeightValuesColumn(formResults.size(), 2)).setCellStyle(getContentStyle(workbook));
+				weightRow.createCell(getFormWeightValuesColumn(formResults.size(), 3)).setCellValue(WeightValues.values()[i].getPoints());
+				weightRow.getCell(getFormWeightValuesColumn(formResults.size(), 3)).setCellStyle(getContentStyle(workbook));
+			}
+
+			try {
+				sheet.autoSizeColumn(getFormWeightValuesColumn(formResults.size(), 3));
+				sheet.autoSizeColumn(getFormWeightValuesColumn(formResults.size(), 2));
+				sheet.autoSizeColumn(getFormWeightValuesColumn(formResults.size(), 1));
+			} catch (NullPointerException e) {
+				// Font not available.
+			}
+		}
+	}
+
+	private void createSummatoryPoints(HSSFWorkbook workbook, List<FormResult> formResults) {
 		// Create title
 		for (CategoryResult category : getUniqueCategories(formResults)) {
 			HSSFSheet sheet = getSheet(workbook, category);
 			createScoreValuesTitle(workbook, sheet, formResults.size());
 
-			for (int i = 0; i < CellValues.values().length; i++) {
+			for (int i = 0; i < ScoreValues.values().length; i++) {
 				HSSFRow scoreRow = sheet.getRow(TITLE_ROW + i + 1);
 				if (scoreRow == null) {
 					scoreRow = sheet.createRow(TITLE_ROW + i + 1);
 				}
-				scoreRow.createCell(getFormScoreValuesColumn(formResults.size(), 1)).setCellValue(CellValues.values()[i].getTag());
+				scoreRow.createCell(getFormScoreValuesColumn(formResults.size(), 1)).setCellValue(ScoreValues.values()[i].getTag());
 				scoreRow.getCell(getFormScoreValuesColumn(formResults.size(), 1)).setCellStyle(getContentStyle(workbook));
-				scoreRow.createCell(getFormScoreValuesColumn(formResults.size(), 2)).setCellValue(CellValues.values()[i].getScore());
+				scoreRow.createCell(getFormScoreValuesColumn(formResults.size(), 2)).setCellValue(ScoreValues.values()[i].getScore());
 				scoreRow.getCell(getFormScoreValuesColumn(formResults.size(), 2)).setCellStyle(getContentStyle(workbook));
 			}
 
@@ -91,18 +122,18 @@ public class FormResultConversor {
 		}
 	}
 
-	private void createAverageScore(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) {
+	private void createSummatoryScore(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) {
 		for (int i = 0; i < formResults.size(); i++) {
 			for (CategoryResult category : formResults.get(i).getAllChildrenInHierarchy(CategoryResult.class)) {
 				HSSFSheet sheet = getSheet(workbook, category);
 
 				// Create title
-				createAverageScoreTitle(workbook, sheet, formResults, formHeaders);
+				createSummatoryScoreTitle(workbook, sheet, formResults, formHeaders);
 
 				// Set formula
 				for (QuestionWithValueResult child : category.getAllChildrenInHierarchy(QuestionWithValueResult.class)) {
-					setCellFormula(workbook, sheet, category, child, getAverageScoreColumn(formResults.size()),
-							getAverageFormula(category, child, formResults.size()));
+					setCellFormula(workbook, sheet, category, child, getSummatoryScoreColumn(formResults.size()),
+							getSummatoryFormula(category, child, formResults.size()));
 				}
 			}
 		}
@@ -127,10 +158,23 @@ public class FormResultConversor {
 
 	private String getWeightFormula(CategoryResult category, QuestionWithValueResult question, int totalForms) {
 		int row = getQuestionRowNumber(category, question) + 1;
-		return COLUMNS_NAMES[getAverageScoreColumn(totalForms)] + row + "";
+		String column = COLUMNS_NAMES[getSummatoryScoreColumn(totalForms)];
+
+		StringBuilder stringBuilder = new StringBuilder();
+		int i = 0;
+		for (WeightValues cellValues : WeightValues.values()) {
+			stringBuilder.append("IF(" + column + "" + row + cellValues.getOperator() + COLUMNS_NAMES[getFormWeightValuesColumn(totalForms, 3)] + (3 + i)
+					+ ", " + COLUMNS_NAMES[getFormWeightValuesColumn(totalForms, 1)] + (3 + i) + ", ");
+			i++;
+		}
+		for (int j = 0; j < WeightValues.values().length; j++) {
+			stringBuilder.append(")");
+		}
+
+		return stringBuilder.toString();
 	}
 
-	private String getAverageFormula(CategoryResult category, QuestionWithValueResult question, int totalForms) {
+	private String getSummatoryFormula(CategoryResult category, QuestionWithValueResult question, int totalForms) {
 		int row = getQuestionRowNumber(category, question) + 1;
 		return "SUM(" + COLUMNS_NAMES[totalForms + 3] + row + ", " + COLUMNS_NAMES[totalForms * 2 + 2] + row + ")";
 	}
@@ -157,7 +201,7 @@ public class FormResultConversor {
 		int row = getQuestionRowNumber(category, question) + 1;
 
 		StringBuilder stringBuilder = new StringBuilder();
-		for (CellValues cellValues : CellValues.values()) {
+		for (ScoreValues cellValues : ScoreValues.values()) {
 			stringBuilder.append("IF(" + column + "" + row + " = " + COLUMNS_NAMES[getFormScoreValuesColumn(totalForms, 1)] + ""
 					+ (TITLE_ROW + 2 + cellValues.ordinal()) + "," + COLUMNS_NAMES[getFormScoreValuesColumn(totalForms, 2)] + ""
 					+ (TITLE_ROW + 2 + cellValues.ordinal()) + ",0)");
@@ -240,12 +284,12 @@ public class FormResultConversor {
 		}
 	}
 
-	private void createAverageScoreTitle(HSSFWorkbook workbook, HSSFSheet sheet, List<FormResult> forms, List<String> formHeaders) {
+	private void createSummatoryScoreTitle(HSSFWorkbook workbook, HSSFSheet sheet, List<FormResult> forms, List<String> formHeaders) {
 		HSSFRow titleRow = sheet.getRow(TITLE_ROW);
-		titleRow.createCell(getAverageScoreColumn(forms.size())).setCellValue("Summatory");
-		titleRow.getCell(getAverageScoreColumn(forms.size())).setCellStyle(getTitleStyle(workbook));
+		titleRow.createCell(getSummatoryScoreColumn(forms.size())).setCellValue("Summatory");
+		titleRow.getCell(getSummatoryScoreColumn(forms.size())).setCellStyle(getTitleStyle(workbook));
 		try {
-			sheet.autoSizeColumn(getAverageScoreColumn(forms.size()));
+			sheet.autoSizeColumn(getSummatoryScoreColumn(forms.size()));
 		} catch (NullPointerException e) {
 			// Font not available.
 		}
@@ -268,6 +312,16 @@ public class FormResultConversor {
 		titleRow.getCell(getFormScoreValuesColumn(totalforms, 1)).setCellStyle(getTitleStyle(workbook));
 		titleRow.createCell(getFormScoreValuesColumn(totalforms, 2)).setCellValue("Score");
 		titleRow.getCell(getFormScoreValuesColumn(totalforms, 2)).setCellStyle(getTitleStyle(workbook));
+	}
+
+	private void createWeightValuesTitle(HSSFWorkbook workbook, HSSFSheet sheet, int totalforms) {
+		HSSFRow titleRow = sheet.getRow(TITLE_ROW);
+		titleRow.createCell(getFormWeightValuesColumn(totalforms, 1)).setCellValue("Weight");
+		titleRow.getCell(getFormWeightValuesColumn(totalforms, 1)).setCellStyle(getTitleStyle(workbook));
+		titleRow.createCell(getFormWeightValuesColumn(totalforms, 2)).setCellValue("");
+		titleRow.getCell(getFormWeightValuesColumn(totalforms, 2)).setCellStyle(getTitleStyle(workbook));
+		titleRow.createCell(getFormWeightValuesColumn(totalforms, 3)).setCellValue("Score");
+		titleRow.getCell(getFormWeightValuesColumn(totalforms, 3)).setCellStyle(getTitleStyle(workbook));
 	}
 
 	private void createRow(HSSFWorkbook workbook, HSSFSheet sheet, CategoryResult category, QuestionWithValueResult question, int formNumber) {
@@ -333,16 +387,20 @@ public class FormResultConversor {
 		return totalforms + getFormResultColumn(formNumber) + 1;
 	}
 
-	private int getAverageScoreColumn(int totalforms) {
+	private int getSummatoryScoreColumn(int totalforms) {
 		return getFormScoreColumn(totalforms, totalforms) + 1;
 	}
 
 	private int getWeightScoreColumn(int totalforms) {
-		return getAverageScoreColumn(totalforms) + 1;
+		return getSummatoryScoreColumn(totalforms) + 1;
 	}
 
 	private int getFormScoreValuesColumn(int totalforms, int formNumber) {
 		return getWeightScoreColumn(totalforms) + formNumber + 1;
+	}
+
+	private int getFormWeightValuesColumn(int totalforms, int formNumber) {
+		return getFormScoreValuesColumn(totalforms, formNumber) + 3;
 	}
 
 	private CellStyle getAnswerLabelsStyle(HSSFWorkbook workbook) {
