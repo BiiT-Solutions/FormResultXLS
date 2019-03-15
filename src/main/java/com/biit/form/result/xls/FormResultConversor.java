@@ -235,11 +235,16 @@ public class FormResultConversor {
 
 	private HSSFSheet getSheet(HSSFWorkbook workbook, CategoryResult category) {
 		if (categorySheet.get(category.getName()) == null) {
-			HSSFSheet sheet = workbook.createSheet(category.getLabel());
+			HSSFSheet sheet = workbook.createSheet(parseInvalidCharacters(category.getLabel()));
 			sheet.setDefaultRowHeight((short) (20 * ANSWER_LABEL_FONT_SIZE * 1.5));
 			categorySheet.put(category.getName(), sheet);
 		}
 		return categorySheet.get(category.getName());
+	}
+
+	private String parseInvalidCharacters(String text) {
+		// Sheets does not allows this characters.
+		return text.replace(":", "").replace("\\", "-").replace("/", "-").replace("*", "").replace("?", "").replace("[", "(").replace("]", ")");
 	}
 
 	private void createAnswersTitle(HSSFWorkbook workbook, HSSFSheet sheet, List<FormResult> forms, List<String> formHeaders) {
