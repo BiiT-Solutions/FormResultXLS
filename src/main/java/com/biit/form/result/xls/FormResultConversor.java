@@ -200,19 +200,20 @@ public class FormResultConversor {
 						getFormScoreColumn(formResults.size(), i) + 1, getFormScoreColumn(formResults.size(), i) + 1));
 
 				// Set colors
-				// setColorToCell(sheet);
+				setColorToCell(sheet);
 			}
 		}
 	}
 
 	private void setColorToCell(HSSFSheet sheet) {
-		ConditionalFormattingRule rule = sheet.getSheetConditionalFormatting().createConditionalFormattingRule("AND(ISNUMBER($F3), $F3>-1)");
+		ConditionalFormattingRule rule = sheet.getSheetConditionalFormatting().createConditionalFormattingRule(
+				"(indirect(address(row(), column() - 1))) = (indirect(address(row(), column())))");
 		PatternFormatting fill = rule.createPatternFormatting();
 		fill.setFillBackgroundColor(IndexedColors.RED1.index);
 		fill.setFillPattern(PatternFormatting.SOLID_FOREGROUND);
 
 		ConditionalFormattingRule[] cfRules = new ConditionalFormattingRule[] { rule };
-		CellRangeAddress[] regions = new CellRangeAddress[] { CellRangeAddress.valueOf("F3:F10") };
+		CellRangeAddress[] regions = new CellRangeAddress[] { CellRangeAddress.valueOf("G3:G10") };
 		sheet.getSheetConditionalFormatting().addConditionalFormatting(regions, cfRules);
 	}
 
