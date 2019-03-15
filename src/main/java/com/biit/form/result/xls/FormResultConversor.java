@@ -196,8 +196,8 @@ public class FormResultConversor {
 							getScoreFormula(category, child, formResults.size(), i + 1));
 				}
 				// Set filter options.
-//				sheet.setAutoFilter(new CellRangeAddress(TITLE_ROW, TITLE_ROW + category.getAllChildrenInHierarchy(QuestionWithValueResult.class).size(),
-//						getFormScoreColumn(formResults.size(), i) + 1, getFormScoreColumn(formResults.size(), i) + 1));
+				sheet.setAutoFilter(new CellRangeAddress(TITLE_ROW, TITLE_ROW + category.getAllChildrenInHierarchy(QuestionWithValueResult.class).size(),
+						getFormScoreColumn(formResults.size(), i) + 1, getFormScoreColumn(formResults.size(), i) + 1));
 
 				// Set colors
 				// setColorToCell(sheet);
