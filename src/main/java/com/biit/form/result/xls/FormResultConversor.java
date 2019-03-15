@@ -18,11 +18,14 @@ import org.apache.poi.hssf.util.HSSFColor.HSSFColorPredefined;
 import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.CellStyle;
 import org.apache.poi.ss.usermodel.CellType;
+import org.apache.poi.ss.usermodel.ConditionalFormattingRule;
 import org.apache.poi.ss.usermodel.FillPatternType;
 import org.apache.poi.ss.usermodel.Font;
 import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.poi.ss.usermodel.IndexedColors;
+import org.apache.poi.ss.usermodel.PatternFormatting;
 import org.apache.poi.ss.usermodel.VerticalAlignment;
+import org.apache.poi.ss.util.CellRangeAddress;
 
 import com.biit.form.result.CategoryResult;
 import com.biit.form.result.FormResult;
@@ -192,8 +195,25 @@ public class FormResultConversor {
 					setCellFormula(workbook, sheet, category, child, getFormScoreColumn(formResults.size(), i) + 1,
 							getScoreFormula(category, child, formResults.size(), i + 1));
 				}
+				// Set filter options.
+//				sheet.setAutoFilter(new CellRangeAddress(TITLE_ROW, TITLE_ROW + category.getAllChildrenInHierarchy(QuestionWithValueResult.class).size(),
+//						getFormScoreColumn(formResults.size(), i) + 1, getFormScoreColumn(formResults.size(), i) + 1));
+
+				// Set colors
+				// setColorToCell(sheet);
 			}
 		}
+	}
+
+	private void setColorToCell(HSSFSheet sheet) {
+		ConditionalFormattingRule rule = sheet.getSheetConditionalFormatting().createConditionalFormattingRule("AND(ISNUMBER($F3), $F3>-1)");
+		PatternFormatting fill = rule.createPatternFormatting();
+		fill.setFillBackgroundColor(IndexedColors.RED1.index);
+		fill.setFillPattern(PatternFormatting.SOLID_FOREGROUND);
+
+		ConditionalFormattingRule[] cfRules = new ConditionalFormattingRule[] { rule };
+		CellRangeAddress[] regions = new CellRangeAddress[] { CellRangeAddress.valueOf("F3:F10") };
+		sheet.getSheetConditionalFormatting().addConditionalFormatting(regions, cfRules);
 	}
 
 	private String getScoreFormula(CategoryResult category, QuestionWithValueResult question, int totalForms, int formNumber) {
@@ -293,6 +313,7 @@ public class FormResultConversor {
 		HSSFRow titleRow = sheet.getRow(TITLE_ROW);
 		titleRow.createCell(getSummatoryScoreColumn(forms.size())).setCellValue("Summatory");
 		titleRow.getCell(getSummatoryScoreColumn(forms.size())).setCellStyle(getTitleStyle(workbook));
+
 		try {
 			sheet.autoSizeColumn(getSummatoryScoreColumn(forms.size()));
 		} catch (NullPointerException e) {
@@ -349,7 +370,7 @@ public class FormResultConversor {
 
 	private String getAnswersText(QuestionWithValueResult question) {
 		// Add answers
-		List<String> answers = new ArrayList<>(question.getQuestionValues());
+		List<String> answers = new ArrayList<>(question.getAnswerLabels());
 		Collections.sort(answers);
 		StringBuilder stringBuilder = new StringBuilder();
 		for (String answer : answers) {

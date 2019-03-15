@@ -17,8 +17,8 @@ import com.biit.form.result.xls.exceptions.InvalidXlsElementException;
 
 @Test(groups = { "convertXls" })
 public class XlsTest {
-	private final static String FORM_AS_JSON = "Emin Formulario On-line.json";
-	private final static String FORM_AS_JSON_2 = "Emin Formulario On-line 2.json";
+	private final static String FORM_AS_JSON = "Ingram1.json";
+	private final static String FORM_AS_JSON_2 = "Ingram2.json";
 
 	@Test
 	public void createXlsFile() throws IOException, URISyntaxException, DocumentException, InvalidXlsElementException {
