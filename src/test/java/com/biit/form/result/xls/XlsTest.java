@@ -19,6 +19,7 @@ import com.biit.form.result.xls.exceptions.InvalidXlsElementException;
 public class XlsTest {
 	private final static String FORM_AS_JSON = "Ingram1.json";
 	private final static String FORM_AS_JSON_2 = "Ingram2.json";
+	private final static String FORM_AS_JSON_3 = "Ingram3.json";
 
 	@Test
 	public void createXlsFile() throws IOException, URISyntaxException, DocumentException, InvalidXlsElementException {
@@ -46,9 +47,15 @@ public class XlsTest {
 		form = FormResult.fromJson(text);
 		Assert.assertNotNull(form);
 		formResults.add(form);
-		
+
+		text = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource(FORM_AS_JSON_3).toURI())));
+		form = FormResult.fromJson(text);
+		Assert.assertNotNull(form);
+		formResults.add(form);
+
 		formHeaders.add(FORM_AS_JSON);
 		formHeaders.add(FORM_AS_JSON_2);
+		formHeaders.add(FORM_AS_JSON_3);
 
 		// Convert to xls.
 		FormsAsXls xlsDocument = new FormsAsXls(formResults, formHeaders);

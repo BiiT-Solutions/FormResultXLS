@@ -56,6 +56,7 @@ public class FormResultConversor {
 		// Override colors
 		setColor(workbook, HSSFColor.HSSFColorPredefined.GREY_50_PERCENT, (byte) 0xA0, (byte) 0xA0, (byte) 0xA0);
 		setColor(workbook, HSSFColor.HSSFColorPredefined.GREY_25_PERCENT, (byte) 0xEE, (byte) 0xEE, (byte) 0xEE);
+		setColor(workbook, HSSFColor.HSSFColorPredefined.RED, (byte) 0xEE, (byte) 0xAA, (byte) 0xAA);
 
 		createAnswersTables(workbook, formResults, formHeaders);
 
@@ -179,7 +180,7 @@ public class FormResultConversor {
 
 	private String getSummatoryFormula(CategoryResult category, QuestionWithValueResult question, int totalForms) {
 		int row = getQuestionRowNumber(category, question) + 1;
-		return "SUM(" + COLUMNS_NAMES[totalForms + 3] + row + ", " + COLUMNS_NAMES[totalForms * 2 + 2] + row + ")";
+		return "SUM(" + COLUMNS_NAMES[totalForms + 3] + row + ":" + COLUMNS_NAMES[totalForms * 2 + 2] + row + ")";
 	}
 
 	private void createScoreTables(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) {
@@ -195,26 +196,64 @@ public class FormResultConversor {
 					setCellFormula(workbook, sheet, category, child, getFormScoreColumn(formResults.size(), i) + 1,
 							getScoreFormula(category, child, formResults.size(), i + 1));
 				}
+				int questionNumbers = category.getAllChildrenInHierarchy(QuestionWithValueResult.class).size();
+
 				// Set filter options.
-				sheet.setAutoFilter(new CellRangeAddress(TITLE_ROW, TITLE_ROW + category.getAllChildrenInHierarchy(QuestionWithValueResult.class).size(),
-						getFormScoreColumn(formResults.size(), i) + 1, getFormScoreColumn(formResults.size(), i) + 1));
+				sheet.setAutoFilter(new CellRangeAddress(TITLE_ROW, TITLE_ROW + questionNumbers, getFormScoreColumn(formResults.size(), i) + 1,
+						getFormScoreColumn(formResults.size(), i) + 1));
 
 				// Set colors
-				setColorToCell(sheet);
+				setColorToCell(sheet, formResults.size(), questionNumbers);
 			}
 		}
 	}
 
-	private void setColorToCell(HSSFSheet sheet) {
-		ConditionalFormattingRule rule = sheet.getSheetConditionalFormatting().createConditionalFormattingRule(
-				"(indirect(address(row(), column() - 1))) = (indirect(address(row(), column())))");
-		PatternFormatting fill = rule.createPatternFormatting();
-		fill.setFillBackgroundColor(IndexedColors.RED1.index);
-		fill.setFillPattern(PatternFormatting.SOLID_FOREGROUND);
+	private void setColorToCell(HSSFSheet sheet, int totalForms, int totalQuestions) {
+		if (totalForms > 1) {
+			// First values
+			ConditionalFormattingRule ruleFirstColumn = sheet.getSheetConditionalFormatting().createConditionalFormattingRule(
+					"((indirect(address(row(), column() + 1))) <> (indirect(address(row(), column()))))");
+			PatternFormatting fill = ruleFirstColumn.createPatternFormatting();
+			fill.setFillBackgroundColor(HSSFColor.HSSFColorPredefined.RED.getIndex());
+			fill.setFillPattern(PatternFormatting.SOLID_FOREGROUND);
 
-		ConditionalFormattingRule[] cfRules = new ConditionalFormattingRule[] { rule };
-		CellRangeAddress[] regions = new CellRangeAddress[] { CellRangeAddress.valueOf("G3:G10") };
-		sheet.getSheetConditionalFormatting().addConditionalFormatting(regions, cfRules);
+			ConditionalFormattingRule[] cfRules = new ConditionalFormattingRule[] { ruleFirstColumn };
+
+			CellRangeAddress[] regions = new CellRangeAddress[] { CellRangeAddress.valueOf(COLUMNS_NAMES[getFormScoreColumn(totalForms, 1)] + (TITLE_ROW + 2)
+					+ ":" + COLUMNS_NAMES[getFormScoreColumn(totalForms, 1)] + (TITLE_ROW + totalQuestions + 1)) };
+			sheet.getSheetConditionalFormatting().addConditionalFormatting(regions, cfRules);
+
+			// Last values
+			ConditionalFormattingRule ruleLastColum = sheet.getSheetConditionalFormatting().createConditionalFormattingRule(
+					"((indirect(address(row(), column() - 1))) <> (indirect(address(row(), column()))))");
+			fill = ruleLastColum.createPatternFormatting();
+			fill.setFillBackgroundColor(HSSFColor.HSSFColorPredefined.RED.getIndex());
+			fill.setFillPattern(PatternFormatting.SOLID_FOREGROUND);
+
+			cfRules = new ConditionalFormattingRule[] { ruleLastColum };
+
+			regions = new CellRangeAddress[] { CellRangeAddress.valueOf(COLUMNS_NAMES[getFormScoreColumn(totalForms, totalForms)] + (TITLE_ROW + 2) + ":"
+					+ COLUMNS_NAMES[getFormScoreColumn(totalForms, totalForms)] + (TITLE_ROW + totalQuestions + 1)) };
+			sheet.getSheetConditionalFormatting().addConditionalFormatting(regions, cfRules);
+		}
+
+		// Intermediate values
+		if (totalForms > 2) {
+			ConditionalFormattingRule ruleIntermediateColumn = sheet
+					.getSheetConditionalFormatting()
+					.createConditionalFormattingRule(
+							"OR(((indirect(address(row(), column() - 1))) <> (indirect(address(row(), column())))), ((indirect(address(row(), column() + 1))) <> (indirect(address(row(), column()))))) ");
+
+			PatternFormatting fill = ruleIntermediateColumn.createPatternFormatting();
+			fill.setFillBackgroundColor(HSSFColor.HSSFColorPredefined.RED.getIndex());
+			fill.setFillPattern(PatternFormatting.SOLID_FOREGROUND);
+
+			ConditionalFormattingRule[] cfRules = new ConditionalFormattingRule[] { ruleIntermediateColumn };
+
+			CellRangeAddress[] regions = new CellRangeAddress[] { CellRangeAddress.valueOf(COLUMNS_NAMES[getFormScoreColumn(totalForms, 2)] + (TITLE_ROW + 2)
+					+ ":" + COLUMNS_NAMES[getFormScoreColumn(totalForms, totalForms - 1)] + (TITLE_ROW + totalQuestions + 1)) };
+			sheet.getSheetConditionalFormatting().addConditionalFormatting(regions, cfRules);
+		}
 	}
 
 	private String getScoreFormula(CategoryResult category, QuestionWithValueResult question, int totalForms, int formNumber) {
