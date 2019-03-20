@@ -35,7 +35,7 @@ import com.biit.form.result.xls.logger.XlsExporterLog;
 
 public class FormResultConversor {
 	private final static String[] COLUMNS_NAMES = { "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U",
-			"V", "W", "X", "Y", "Z", "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH", "AI", "AJ", "AK", "AL" };
+			"V", "W", "X", "Y", "Z" };
 	private final static String QUESTION_LABEL_TITLE = "Question";
 	private final static int TITLE_FONT_SIZE = 14;
 	private final static int ANSWER_LABEL_FONT_SIZE = 12;
@@ -157,6 +157,14 @@ public class FormResultConversor {
 							getWeightFormula(category, child, formResults.size()));
 				}
 			}
+		}
+	}
+
+	public static String getColumnName(int index) {
+		if (index < COLUMNS_NAMES.length) {
+			return COLUMNS_NAMES[index];
+		} else {
+			return COLUMNS_NAMES[index / COLUMNS_NAMES.length - 1] + COLUMNS_NAMES[index % COLUMNS_NAMES.length];
 		}
 	}
 

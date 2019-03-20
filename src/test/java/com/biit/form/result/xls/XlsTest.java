@@ -22,6 +22,14 @@ public class XlsTest {
 	private final static String FORM_AS_JSON_3 = "Ingram3.json";
 
 	@Test
+	public void columnNames() throws IOException, URISyntaxException, DocumentException, InvalidXlsElementException {
+		Assert.assertEquals("A", FormResultConversor.getColumnName(0));
+		Assert.assertEquals("B", FormResultConversor.getColumnName(1));
+		Assert.assertEquals("AA", FormResultConversor.getColumnName(26));
+		Assert.assertEquals("AB", FormResultConversor.getColumnName(27));
+	}
+
+	@Test
 	public void createXlsFile() throws IOException, URISyntaxException, DocumentException, InvalidXlsElementException {
 		// Load form from json file in resources.
 		String text = new String(Files.readAllBytes(Paths.get(getClass().getClassLoader().getResource(FORM_AS_JSON).toURI())));
