@@ -170,13 +170,13 @@ public class FormResultConversor {
 
 	private String getWeightFormula(CategoryResult category, QuestionWithValueResult question, int totalForms) {
 		int row = getQuestionRowNumber(category, question) + 1;
-		String column = COLUMNS_NAMES[getSummatoryScoreColumn(totalForms)];
+		String column = getColumnName(getSummatoryScoreColumn(totalForms));
 
 		StringBuilder stringBuilder = new StringBuilder();
 		int i = 0;
 		for (WeightValues cellValues : WeightValues.values()) {
-			stringBuilder.append("IF(" + column + "" + row + cellValues.getOperator() + COLUMNS_NAMES[getFormWeightValuesColumn(totalForms, 3)] + (3 + i)
-					+ ", " + COLUMNS_NAMES[getFormWeightValuesColumn(totalForms, 1)] + (3 + i) + ", ");
+			stringBuilder.append("IF(" + column + "" + row + cellValues.getOperator() + getColumnName(getFormWeightValuesColumn(totalForms, 3)) + (3 + i)
+					+ ", " + getColumnName(getFormWeightValuesColumn(totalForms, 1)) + (3 + i) + ", ");
 			i++;
 		}
 		for (int j = 0; j < WeightValues.values().length; j++) {
@@ -188,7 +188,7 @@ public class FormResultConversor {
 
 	private String getSummatoryFormula(CategoryResult category, QuestionWithValueResult question, int totalForms) {
 		int row = getQuestionRowNumber(category, question) + 1;
-		return "SUM(" + COLUMNS_NAMES[totalForms + 3] + row + ":" + COLUMNS_NAMES[totalForms * 2 + 2] + row + ")";
+		return "SUM(" + getColumnName(totalForms + 3) + row + ":" + getColumnName(totalForms * 2 + 2) + row + ")";
 	}
 
 	private void createScoreTables(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) {
@@ -227,8 +227,8 @@ public class FormResultConversor {
 
 			ConditionalFormattingRule[] cfRules = new ConditionalFormattingRule[] { ruleFirstColumn };
 
-			CellRangeAddress[] regions = new CellRangeAddress[] { CellRangeAddress.valueOf(COLUMNS_NAMES[getFormScoreColumn(totalForms, 1)] + (TITLE_ROW + 2)
-					+ ":" + COLUMNS_NAMES[getFormScoreColumn(totalForms, 1)] + (TITLE_ROW + totalQuestions + 1)) };
+			CellRangeAddress[] regions = new CellRangeAddress[] { CellRangeAddress.valueOf(getColumnName(getFormScoreColumn(totalForms, 1)) + (TITLE_ROW + 2)
+					+ ":" + getColumnName(getFormScoreColumn(totalForms, 1)) + (TITLE_ROW + totalQuestions + 1)) };
 			sheet.getSheetConditionalFormatting().addConditionalFormatting(regions, cfRules);
 
 			// Last values
@@ -240,8 +240,8 @@ public class FormResultConversor {
 
 			cfRules = new ConditionalFormattingRule[] { ruleLastColum };
 
-			regions = new CellRangeAddress[] { CellRangeAddress.valueOf(COLUMNS_NAMES[getFormScoreColumn(totalForms, totalForms)] + (TITLE_ROW + 2) + ":"
-					+ COLUMNS_NAMES[getFormScoreColumn(totalForms, totalForms)] + (TITLE_ROW + totalQuestions + 1)) };
+			regions = new CellRangeAddress[] { CellRangeAddress.valueOf(getColumnName(getFormScoreColumn(totalForms, totalForms)) + (TITLE_ROW + 2) + ":"
+					+ getColumnName(getFormScoreColumn(totalForms, totalForms)) + (TITLE_ROW + totalQuestions + 1)) };
 			sheet.getSheetConditionalFormatting().addConditionalFormatting(regions, cfRules);
 		}
 
@@ -258,20 +258,20 @@ public class FormResultConversor {
 
 			ConditionalFormattingRule[] cfRules = new ConditionalFormattingRule[] { ruleIntermediateColumn };
 
-			CellRangeAddress[] regions = new CellRangeAddress[] { CellRangeAddress.valueOf(COLUMNS_NAMES[getFormScoreColumn(totalForms, 2)] + (TITLE_ROW + 2)
-					+ ":" + COLUMNS_NAMES[getFormScoreColumn(totalForms, totalForms - 1)] + (TITLE_ROW + totalQuestions + 1)) };
+			CellRangeAddress[] regions = new CellRangeAddress[] { CellRangeAddress.valueOf(getColumnName(getFormScoreColumn(totalForms, 2)) + (TITLE_ROW + 2)
+					+ ":" + getColumnName(getFormScoreColumn(totalForms, totalForms - 1)) + (TITLE_ROW + totalQuestions + 1)) };
 			sheet.getSheetConditionalFormatting().addConditionalFormatting(regions, cfRules);
 		}
 	}
 
 	private String getScoreFormula(CategoryResult category, QuestionWithValueResult question, int totalForms, int formNumber) {
-		String column = COLUMNS_NAMES[getFormResultColumn(formNumber)];
+		String column = getColumnName(getFormResultColumn(formNumber));
 		int row = getQuestionRowNumber(category, question) + 1;
 
 		StringBuilder stringBuilder = new StringBuilder();
 		for (ScoreValues cellValues : ScoreValues.values()) {
-			stringBuilder.append("IF(" + column + "" + row + " = " + COLUMNS_NAMES[getFormScoreValuesColumn(totalForms, 1)] + ""
-					+ (TITLE_ROW + 2 + cellValues.ordinal()) + "," + COLUMNS_NAMES[getFormScoreValuesColumn(totalForms, 2)] + ""
+			stringBuilder.append("IF(" + column + "" + row + " = " + getColumnName(getFormScoreValuesColumn(totalForms, 1))+ ""
+					+ (TITLE_ROW + 2 + cellValues.ordinal()) + "," + getColumnName(getFormScoreValuesColumn(totalForms, 2)) + ""
 					+ (TITLE_ROW + 2 + cellValues.ordinal()) + ",0)");
 			stringBuilder.append("+");
 		}
