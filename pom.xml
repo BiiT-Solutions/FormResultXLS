@@ -23,8 +23,8 @@
 	</distributionManagement>
 
 	<scm>
-		<connection>scm:git:git.biit-solutions.com:FormResultXls.git</connection>
-		<developerConnection>scm:git:git.biit-solutions.com:FormResultXls.git</developerConnection>
+		<connection>scm:git:git.biit-solutions.com:BiiT/FormResultXls.git</connection>
+		<connection>scm:git:git.biit-solutions.com:BiiT/FormResultXls.git</developerConnection>
 		<tag>form-result-xls</tag>
 	</scm>
 
