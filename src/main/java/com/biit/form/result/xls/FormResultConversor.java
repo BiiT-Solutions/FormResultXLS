@@ -411,7 +411,6 @@ public class FormResultConversor {
 	private void setCellFormula(HSSFWorkbook workbook, HSSFSheet sheet, CategoryResult category, QuestionWithValueResult question, int column, String formula) {
 		HSSFRow questionRow = getQuestionRow(workbook, sheet, category, question);
 		HSSFCell cell = questionRow.createCell(column);
-		cell.setCellType(CellType.FORMULA);
 		cell.setCellFormula(formula);
 		cell.setCellStyle(getContentStyle(workbook));
 	}

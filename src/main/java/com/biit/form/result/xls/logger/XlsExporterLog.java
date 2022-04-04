@@ -4,11 +4,12 @@ import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.io.Writer;
 
-import org.apache.log4j.Logger;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class XlsExporterLog {
 
-	private static final Logger logger = Logger.getLogger(XlsExporterLog.class);
+	private static final Logger logger = LoggerFactory.getLogger(XlsExporterLog.class);
 
 	private XlsExporterLog() {
 
