@@ -15,9 +15,9 @@ import java.util.List;
 
 @Test(groups = {"convertXls"})
 public class XlsTest {
-    private final static String FORM_AS_JSON = "Ingram1.json";
-    private final static String FORM_AS_JSON_2 = "Ingram2.json";
-    private final static String FORM_AS_JSON_3 = "Ingram3.json";
+    private static final String FORM_AS_JSON = "Ingram1.json";
+    private static final String FORM_AS_JSON_2 = "Ingram2.json";
+    private static final String FORM_AS_JSON_3 = "Ingram3.json";
 
     @Test
     public void columnNames() {
