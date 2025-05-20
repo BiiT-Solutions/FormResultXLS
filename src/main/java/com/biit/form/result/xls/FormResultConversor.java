@@ -132,20 +132,22 @@ public class FormResultConversor {
     private void createAnswersTables(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) {
         for (int i = 0; i < formResults.size(); i++) {
             for (CategoryResult category : formResults.get(i).getAllChildrenInHierarchy(CategoryResult.class)) {
-                final HSSFSheet sheet = getSheet(workbook, category);
+                if (!category.getAllChildrenInHierarchy(QuestionWithValueResult.class).isEmpty()) {
+                    final HSSFSheet sheet = getSheet(workbook, category);
 
-                // Create title
-                createAnswersTitle(workbook, sheet, formResults, formHeaders);
+                    // Create title
+                    createAnswersTitle(workbook, sheet, formResults, formHeaders);
 
-                // Create answer rows
-                for (QuestionWithValueResult child : category.getAllChildrenInHierarchy(QuestionWithValueResult.class)) {
-                    createRow(workbook, sheet, category, child, i + 1);
-                }
-                try {
-                    sheet.autoSizeColumn(getFormResultColumn(i + 1));
-                    sheet.autoSizeColumn(QUESTION_LABEL_COLUMN);
-                } catch (NullPointerException e) {
-                    // Font not available.
+                    // Create answer rows
+                    for (QuestionWithValueResult child : category.getAllChildrenInHierarchy(QuestionWithValueResult.class)) {
+                        createRow(workbook, sheet, category, child, i + 1);
+                    }
+                    try {
+                        sheet.autoSizeColumn(getFormResultColumn(i + 1));
+                        sheet.autoSizeColumn(QUESTION_LABEL_COLUMN);
+                    } catch (NullPointerException e) {
+                        // Font not available.
+                    }
                 }
             }
         }
