@@ -61,110 +61,11 @@ public class FormResultConversor {
 
     public void createXlsDocument(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) {
         // Override colors
-        setColor(workbook, HSSFColor.HSSFColorPredefined.GREY_50_PERCENT, GREY_50_PERCENT, GREY_50_PERCENT, GREY_50_PERCENT);
-        setColor(workbook, HSSFColor.HSSFColorPredefined.GREY_25_PERCENT, GREY_25_PERCENT, GREY_25_PERCENT, GREY_25_PERCENT);
-        setColor(workbook, HSSFColor.HSSFColorPredefined.RED, RED_R, RED_G, RED_B);
+        setColor(workbook, HSSFColorPredefined.GREY_50_PERCENT, GREY_50_PERCENT, GREY_50_PERCENT, GREY_50_PERCENT);
+        setColor(workbook, HSSFColorPredefined.GREY_25_PERCENT, GREY_25_PERCENT, GREY_25_PERCENT, GREY_25_PERCENT);
+        setColor(workbook, HSSFColorPredefined.RED, RED_R, RED_G, RED_B);
 
         createAnswersTables(workbook, formResults, formHeaders);
-
-        createScoreTables(workbook, formResults, formHeaders);
-
-        createSummatoryScore(workbook, formResults, formHeaders);
-
-        createWeightScore(workbook, formResults, formHeaders);
-
-        createSummatoryPoints(workbook, formResults);
-
-        createWeightPoints(workbook, formResults);
-    }
-
-    private void createWeightPoints(HSSFWorkbook workbook, List<FormResult> formResults) {
-        // Create title
-        for (CategoryResult category : getUniqueCategories(formResults)) {
-            final HSSFSheet sheet = getSheet(workbook, category);
-            createWeightValuesTitle(workbook, sheet, formResults.size());
-
-            for (int i = 0; i < WeightValues.values().length; i++) {
-                HSSFRow weightRow = sheet.getRow(TITLE_ROW + i + 1);
-                if (weightRow == null) {
-                    weightRow = sheet.createRow(TITLE_ROW + i + 1);
-                }
-                weightRow.createCell(getFormWeightValuesColumn(formResults.size(), 1)).setCellValue(WeightValues.values()[i].getWeight());
-                weightRow.getCell(getFormWeightValuesColumn(formResults.size(), 1)).setCellStyle(getContentStyle(workbook));
-                weightRow.createCell(getFormWeightValuesColumn(formResults.size(), 2)).setCellValue(WeightValues.values()[i].getOperator());
-                weightRow.getCell(getFormWeightValuesColumn(formResults.size(), 2)).setCellStyle(getContentStyle(workbook));
-                weightRow.createCell(getFormWeightValuesColumn(formResults.size(), FORM_NUMBER_3)).setCellValue(WeightValues.values()[i].getPoints());
-                weightRow.getCell(getFormWeightValuesColumn(formResults.size(), FORM_NUMBER_3)).setCellStyle(getContentStyle(workbook));
-            }
-
-            try {
-                sheet.autoSizeColumn(getFormWeightValuesColumn(formResults.size(), FORM_NUMBER_3));
-                sheet.autoSizeColumn(getFormWeightValuesColumn(formResults.size(), 2));
-                sheet.autoSizeColumn(getFormWeightValuesColumn(formResults.size(), 1));
-            } catch (NullPointerException e) {
-                // Font not available.
-            }
-        }
-    }
-
-    private void createSummatoryPoints(HSSFWorkbook workbook, List<FormResult> formResults) {
-        // Create title
-        for (CategoryResult category : getUniqueCategories(formResults)) {
-            final HSSFSheet sheet = getSheet(workbook, category);
-            createScoreValuesTitle(workbook, sheet, formResults.size());
-
-            for (int i = 0; i < ScoreValues.values().length; i++) {
-                HSSFRow scoreRow = sheet.getRow(TITLE_ROW + i + 1);
-                if (scoreRow == null) {
-                    scoreRow = sheet.createRow(TITLE_ROW + i + 1);
-                }
-                scoreRow.createCell(getFormScoreValuesColumn(formResults.size(), 1)).setCellValue(ScoreValues.values()[i].getTag());
-                scoreRow.getCell(getFormScoreValuesColumn(formResults.size(), 1)).setCellStyle(getContentStyle(workbook));
-                scoreRow.createCell(getFormScoreValuesColumn(formResults.size(), 2)).setCellValue(ScoreValues.values()[i].getScore());
-                scoreRow.getCell(getFormScoreValuesColumn(formResults.size(), 2)).setCellStyle(getContentStyle(workbook));
-            }
-
-            try {
-                sheet.autoSizeColumn(getFormScoreValuesColumn(formResults.size(), 2));
-                sheet.autoSizeColumn(getFormScoreValuesColumn(formResults.size(), 1));
-            } catch (NullPointerException e) {
-                // Font not available.
-            }
-        }
-    }
-
-    private void createSummatoryScore(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) {
-        for (int i = 0; i < formResults.size(); i++) {
-            for (CategoryResult category : formResults.get(i).getAllChildrenInHierarchy(CategoryResult.class)) {
-                final HSSFSheet sheet = getSheet(workbook, category);
-
-                // Create title
-                createSummatoryScoreTitle(workbook, sheet, formResults, formHeaders);
-
-                // Set formula
-                for (QuestionWithValueResult child : category.getAllChildrenInHierarchy(QuestionWithValueResult.class)) {
-                    setCellFormula(workbook, sheet, category, child, getSummatoryScoreColumn(formResults.size()),
-                            getSummatoryFormula(category, child, formResults.size()));
-                }
-            }
-        }
-    }
-
-    private void createWeightScore(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) {
-        for (int i = 0; i < formResults.size(); i++) {
-            for (CategoryResult category : formResults.get(i).getAllChildrenInHierarchy(CategoryResult.class)) {
-                final HSSFSheet sheet = getSheet(workbook, category);
-
-                // Create title
-                createWeightScoreTitle(workbook, sheet, formResults, formHeaders);
-
-                // Set formula
-                for (QuestionWithValueResult child : category.getAllChildrenInHierarchy(QuestionWithValueResult.class)) {
-                    setCellFormula(workbook, sheet, category, child, getWeightScoreColumn(formResults.size()),
-                            getWeightFormula(category, child, formResults.size()));
-                }
-            }
-        }
     }
 
     public static String getColumnName(int index) {
@@ -175,63 +76,13 @@ public class FormResultConversor {
         }
     }
 
-    private String getWeightFormula(CategoryResult category, QuestionWithValueResult question, int totalForms) {
-        final int row = getQuestionRowNumber(category, question) + 1;
-        final String column = getColumnName(getSummatoryScoreColumn(totalForms));
-
-        final StringBuilder stringBuilder = new StringBuilder();
-        int i = 0;
-        for (WeightValues cellValues : WeightValues.values()) {
-            stringBuilder.append("IF(").append(column).append(row).append(cellValues.getOperator())
-                    .append(getColumnName(getFormWeightValuesColumn(totalForms, FORM_NUMBER_3))).append(FORM_NUMBER_3 + i)
-                    .append(", ").append(getColumnName(getFormWeightValuesColumn(totalForms, 1)))
-                    .append(FORM_NUMBER_3 + i).append(", ");
-            i++;
-        }
-        for (int j = 0; j < WeightValues.values().length; j++) {
-            stringBuilder.append(")");
-        }
-
-        return stringBuilder.toString();
-    }
-
-    private String getSummatoryFormula(CategoryResult category, QuestionWithValueResult question, int totalForms) {
-        final int row = getQuestionRowNumber(category, question) + 1;
-        return "SUM(" + getColumnName(totalForms + FORM_NUMBER_3) + row + ":" + getColumnName(totalForms * 2 + 2) + row + ")";
-    }
-
-    private void createScoreTables(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) {
-        for (int i = 0; i < formResults.size(); i++) {
-            for (CategoryResult category : formResults.get(i).getAllChildrenInHierarchy(CategoryResult.class)) {
-                final HSSFSheet sheet = getSheet(workbook, category);
-
-                // Create title
-                createScoreTitle(workbook, sheet, formResults, formHeaders);
-
-                // Set the scores
-                for (QuestionWithValueResult child : category.getAllChildrenInHierarchy(QuestionWithValueResult.class)) {
-                    setCellFormula(workbook, sheet, category, child, getFormScoreColumn(formResults.size(), i) + 1,
-                            getScoreFormula(category, child, formResults.size(), i + 1));
-                }
-                final int questionNumbers = category.getAllChildrenInHierarchy(QuestionWithValueResult.class).size();
-
-                // Set filter options.
-                sheet.setAutoFilter(new CellRangeAddress(TITLE_ROW, TITLE_ROW + questionNumbers, getFormScoreColumn(formResults.size(), i) + 1,
-                        getFormScoreColumn(formResults.size(), i) + 1));
-
-                // Set colors
-                setColorToCell(sheet, formResults.size(), questionNumbers);
-            }
-        }
-    }
-
     private void setColorToCell(HSSFSheet sheet, int totalForms, int totalQuestions) {
         if (totalForms > 1) {
             // First values
             final ConditionalFormattingRule ruleFirstColumn = sheet.getSheetConditionalFormatting().createConditionalFormattingRule(
                     "((indirect(address(row(), column() + 1))) <> (indirect(address(row(), column()))))");
             PatternFormatting fill = ruleFirstColumn.createPatternFormatting();
-            fill.setFillBackgroundColor(HSSFColor.HSSFColorPredefined.RED.getIndex());
+            fill.setFillBackgroundColor(HSSFColorPredefined.RED.getIndex());
             fill.setFillPattern(PatternFormatting.SOLID_FOREGROUND);
 
             ConditionalFormattingRule[] cfRules = new ConditionalFormattingRule[]{ruleFirstColumn};
@@ -244,7 +95,7 @@ public class FormResultConversor {
             final ConditionalFormattingRule ruleLastColum = sheet.getSheetConditionalFormatting().createConditionalFormattingRule(
                     "((indirect(address(row(), column() - 1))) <> (indirect(address(row(), column()))))");
             fill = ruleLastColum.createPatternFormatting();
-            fill.setFillBackgroundColor(HSSFColor.HSSFColorPredefined.RED.getIndex());
+            fill.setFillBackgroundColor(HSSFColorPredefined.RED.getIndex());
             fill.setFillPattern(PatternFormatting.SOLID_FOREGROUND);
 
             cfRules = new ConditionalFormattingRule[]{ruleLastColum};
@@ -263,7 +114,7 @@ public class FormResultConversor {
                                     + "((indirect(address(row(), column() + 1))) <> (indirect(address(row(), column()))))) ");
 
             final PatternFormatting fill = ruleIntermediateColumn.createPatternFormatting();
-            fill.setFillBackgroundColor(HSSFColor.HSSFColorPredefined.RED.getIndex());
+            fill.setFillBackgroundColor(HSSFColorPredefined.RED.getIndex());
             fill.setFillPattern(PatternFormatting.SOLID_FOREGROUND);
 
             final ConditionalFormattingRule[] cfRules = new ConditionalFormattingRule[]{ruleIntermediateColumn};
@@ -272,21 +123,6 @@ public class FormResultConversor {
                     + (TITLE_ROW + 2) + ":" + getColumnName(getFormScoreColumn(totalForms, totalForms - 1)) + (TITLE_ROW + totalQuestions + 1))};
             sheet.getSheetConditionalFormatting().addConditionalFormatting(regions, cfRules);
         }
-    }
-
-    private String getScoreFormula(CategoryResult category, QuestionWithValueResult question, int totalForms, int formNumber) {
-        final String column = getColumnName(getFormResultColumn(formNumber));
-        final int row = getQuestionRowNumber(category, question) + 1;
-
-        final StringBuilder stringBuilder = new StringBuilder();
-        for (ScoreValues cellValues : ScoreValues.values()) {
-            stringBuilder.append("IF(").append(column).append(row).append(" = ").append(getColumnName(getFormScoreValuesColumn(totalForms, 1)))
-                    .append(TITLE_ROW + 2 + cellValues.ordinal()).append(",").append(getColumnName(getFormScoreValuesColumn(totalForms, 2)))
-                    .append(TITLE_ROW + 2 + cellValues.ordinal()).append(",0)");
-            stringBuilder.append("+");
-        }
-        stringBuilder.setLength(stringBuilder.length() - 1);
-        return stringBuilder.toString();
     }
 
     private void createAnswersTables(HSSFWorkbook workbook, List<FormResult> formResults, List<String> formHeaders) {
@@ -333,10 +169,10 @@ public class FormResultConversor {
         sheet.setColumnWidth(QUESTION_LABEL_COLUMN, QUESTION_LABEL_WIDTH);
 
         for (int i = 0; i < forms.size(); i++) {
-            if (i < formHeaders.size()) {
+            if (formHeaders != null && i < formHeaders.size()) {
                 titleRow.createCell(getFormResultColumn(i) + 1).setCellValue(formHeaders.get(i));
             } else {
-                titleRow.createCell(getFormResultColumn(i) + 1).setCellValue(forms.get(i).getName());
+                titleRow.createCell(getFormResultColumn(i) + 1).setCellValue(forms.get(i).getCreatedBy());
             }
             titleRow.getCell(getFormResultColumn(i) + 1).setCellStyle(getTitleStyle(workbook));
             try {
@@ -491,7 +327,7 @@ public class FormResultConversor {
             answerStyle = workbook.createCellStyle();
 
             // Background Color
-            answerStyle.setFillForegroundColor(HSSFColor.HSSFColorPredefined.GREY_25_PERCENT.getIndex());
+            answerStyle.setFillForegroundColor(HSSFColorPredefined.GREY_25_PERCENT.getIndex());
             answerStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 
             // Font
@@ -521,7 +357,7 @@ public class FormResultConversor {
             titleStyle.setTopBorderColor(IndexedColors.BLACK.getIndex());
 
             // Background Color
-            titleStyle.setFillForegroundColor(HSSFColor.HSSFColorPredefined.GREY_50_PERCENT.getIndex());
+            titleStyle.setFillForegroundColor(HSSFColorPredefined.GREY_50_PERCENT.getIndex());
             titleStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 
             // Alignment
@@ -543,7 +379,7 @@ public class FormResultConversor {
             contentStyle = workbook.createCellStyle();
 
             // Background Color
-            contentStyle.setFillForegroundColor(HSSFColor.HSSFColorPredefined.GREY_25_PERCENT.getIndex());
+            contentStyle.setFillForegroundColor(HSSFColorPredefined.GREY_25_PERCENT.getIndex());
             contentStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 
             // Border

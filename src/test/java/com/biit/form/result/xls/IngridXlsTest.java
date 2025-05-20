@@ -3,6 +3,8 @@ package com.biit.form.result.xls;
 import com.biit.form.result.FormResult;
 import com.biit.form.result.xls.exceptions.InvalidXlsElementException;
 import org.testng.Assert;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
 import java.io.File;
@@ -14,17 +16,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Test(groups = {"convertXls"})
-public class XlsTest {
+public class IngridXlsTest {
+    private static final String OUTPUT_FOLDER = System.getProperty("java.io.tmpdir") + File.separator + "XmlForms";
     private static final String FORM_AS_JSON = "Ingram1.json";
     private static final String FORM_AS_JSON_2 = "Ingram2.json";
     private static final String FORM_AS_JSON_3 = "Ingram3.json";
 
+    @BeforeClass
+    public void prepareFolder() throws IOException {
+        Files.createDirectories(Paths.get(OUTPUT_FOLDER));
+    }
+
     @Test
     public void columnNames() {
-        Assert.assertEquals("A", FormResultConversor.getColumnName(0));
-        Assert.assertEquals("B", FormResultConversor.getColumnName(1));
-        Assert.assertEquals("AA", FormResultConversor.getColumnName(26));
-        Assert.assertEquals("AB", FormResultConversor.getColumnName(27));
+        Assert.assertEquals("A", FormResultConversorIngram.getColumnName(0));
+        Assert.assertEquals("B", FormResultConversorIngram.getColumnName(1));
+        Assert.assertEquals("AA", FormResultConversorIngram.getColumnName(26));
+        Assert.assertEquals("AB", FormResultConversorIngram.getColumnName(27));
     }
 
     @Test
@@ -36,7 +44,7 @@ public class XlsTest {
 
         // Convert to xls.
         FormsAsXls xlsDocument = new FormsAsXls(form, FORM_AS_JSON);
-        xlsDocument.createFile(System.getProperty("java.io.tmpdir") + File.separator + "xlsTest.xls");
+        xlsDocument.createFile(OUTPUT_FOLDER + File.separator + "xlsTest.xls");
     }
 
     @Test
@@ -65,6 +73,21 @@ public class XlsTest {
 
         // Convert to xls.
         FormsAsXls xlsDocument = new FormsAsXls(formResults, formHeaders);
-        xlsDocument.createFile(System.getProperty("java.io.tmpdir") + File.separator + "multipleXlsTest.xls");
+        xlsDocument.createFile(OUTPUT_FOLDER + File.separator + "multipleXlsTest.xls");
+    }
+
+    private boolean deleteDirectory(File directoryToBeDeleted) {
+        File[] allContents = directoryToBeDeleted.listFiles();
+        if (allContents != null) {
+            for (File file : allContents) {
+                deleteDirectory(file);
+            }
+        }
+        return directoryToBeDeleted.delete();
+    }
+
+    @AfterClass
+    public void removeFolder() {
+        Assert.assertTrue(deleteDirectory(new File(OUTPUT_FOLDER)));
     }
 }
