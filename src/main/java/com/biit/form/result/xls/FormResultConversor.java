@@ -23,6 +23,7 @@ import org.apache.poi.ss.usermodel.PatternFormatting;
 import org.apache.poi.ss.usermodel.VerticalAlignment;
 import org.apache.poi.ss.util.CellRangeAddress;
 
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -44,6 +45,9 @@ public class FormResultConversor {
     private static final byte RED_R = (byte) 0xEE;
     private static final byte RED_G = (byte) 0xAA;
     private static final byte RED_B = (byte) 0xAA;
+
+    private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+    private static final String NO_DATA = "         ";
 
     private static final int FORM_NUMBER_3 = 3;
 
@@ -171,8 +175,12 @@ public class FormResultConversor {
         for (int i = 0; i < forms.size(); i++) {
             if (formHeaders != null && i < formHeaders.size()) {
                 titleRow.createCell(getFormResultColumn(i) + 1).setCellValue(formHeaders.get(i));
-            } else {
+            } else if (forms.get(i).getCreatedBy() != null) {
                 titleRow.createCell(getFormResultColumn(i) + 1).setCellValue(forms.get(i).getCreatedBy());
+            } else if (forms.get(i).getSubmittedAt() != null) {
+                titleRow.createCell(getFormResultColumn(i) + 1).setCellValue(forms.get(i).getSubmittedAt().format(DATE_TIME_FORMATTER));
+            } else {
+                titleRow.createCell(getFormResultColumn(i) + 1).setCellValue(NO_DATA);
             }
             titleRow.getCell(getFormResultColumn(i) + 1).setCellStyle(getTitleStyle(workbook));
             try {
