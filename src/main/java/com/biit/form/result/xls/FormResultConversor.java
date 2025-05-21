@@ -45,6 +45,9 @@ public class FormResultConversor {
     private static final byte RED_R = (byte) 0xEE;
     private static final byte RED_G = (byte) 0xAA;
     private static final byte RED_B = (byte) 0xAA;
+    private static final byte PINK_R = (byte) 0xF2;
+    private static final byte PINK_G = (byte) 0x0D;
+    private static final byte PINK_B = (byte) 0x5E;
 
     private static final DateTimeFormatter DATE_TIME_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private static final String NO_DATA = "         ";
@@ -68,6 +71,7 @@ public class FormResultConversor {
         setColor(workbook, HSSFColorPredefined.GREY_50_PERCENT, GREY_50_PERCENT, GREY_50_PERCENT, GREY_50_PERCENT);
         setColor(workbook, HSSFColorPredefined.GREY_25_PERCENT, GREY_25_PERCENT, GREY_25_PERCENT, GREY_25_PERCENT);
         setColor(workbook, HSSFColorPredefined.RED, RED_R, RED_G, RED_B);
+        setColor(workbook, HSSFColorPredefined.PINK, PINK_R, PINK_G, PINK_B);
 
         createAnswersTables(workbook, formResults, formHeaders);
     }
@@ -190,7 +194,6 @@ public class FormResultConversor {
             } catch (NullPointerException e) {
                 // Font not available.
             }
-            // sheet.setColumnWidth(QUESTION_LABEL_COLUMN + formNumber, 2000);
         }
     }
 
@@ -367,7 +370,7 @@ public class FormResultConversor {
             titleStyle.setTopBorderColor(IndexedColors.BLACK.getIndex());
 
             // Background Color
-            titleStyle.setFillForegroundColor(HSSFColorPredefined.GREY_50_PERCENT.getIndex());
+            titleStyle.setFillForegroundColor(HSSFColorPredefined.PINK.getIndex());
             titleStyle.setFillPattern(FillPatternType.SOLID_FOREGROUND);
 
             // Alignment
