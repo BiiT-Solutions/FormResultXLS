@@ -9,6 +9,7 @@
 		<classes>
 			<class name="com.biit.form.result.xls.IngridXlsTest" />
 			<class name="com.biit.form.result.xls.FiveFrustrationsXlsTest" />
+			<class name="com.biit.form.result.xls.MixedXlsTest" />
 		</classes>
 	</test>
 </suite>
