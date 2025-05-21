@@ -137,7 +137,7 @@ public class FormResultConversor {
         for (int i = 0; i < formResults.size(); i++) {
             for (CategoryResult category : formResults.get(i).getAllChildrenInHierarchy(CategoryResult.class)) {
                 if (!category.getAllChildrenInHierarchy(QuestionWithValueResult.class).isEmpty()) {
-                    final HSSFSheet sheet = getSheet(workbook, category);
+                    final HSSFSheet sheet = getSheet(workbook, formResults.get(i), category);
 
                     // Create title
                     createAnswersTitle(workbook, sheet, formResults, formHeaders);
@@ -157,13 +157,13 @@ public class FormResultConversor {
         }
     }
 
-    private HSSFSheet getSheet(HSSFWorkbook workbook, CategoryResult category) {
-        if (categorySheet.get(category.getName()) == null) {
+    private HSSFSheet getSheet(HSSFWorkbook workbook, FormResult formResult, CategoryResult category) {
+        if (categorySheet.get(formResult.getLabel() + "_" + category.getName()) == null) {
             final HSSFSheet sheet = workbook.createSheet(parseInvalidCharacters(category.getLabel()));
             sheet.setDefaultRowHeight((short) DEFAULT_ROW_EIGHT);
-            categorySheet.put(category.getName(), sheet);
+            categorySheet.put(formResult.getLabel() + "_" + category.getName(), sheet);
         }
-        return categorySheet.get(category.getName());
+        return categorySheet.get(formResult.getLabel() + "_" + category.getName());
     }
 
     private String parseInvalidCharacters(String text) {
