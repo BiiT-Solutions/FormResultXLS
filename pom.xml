@@ -5,7 +5,7 @@
 	<groupId>com.biit</groupId>
 	<artifactId>form-result-xls</artifactId>
 	<packaging>jar</packaging>
-	<version>1.2.29-SNAPSHOT</version>
+	<version>1.2.33-SNAPSHOT</version>
 	<name>Form Result XLS Conversor</name>
 
 	<parent>
