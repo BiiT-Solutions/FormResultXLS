@@ -5,7 +5,7 @@
 	<groupId>com.biit-solutions</groupId>
 	<artifactId>form-result-xls</artifactId>
 	<packaging>jar</packaging>
-	<version>1.2.33-SNAPSHOT</version>
+	<version>1.2.33</version>
 	<name>Form Result XLS Conversor</name>
 
 	<parent>
@@ -46,7 +46,7 @@
 		<connection>scm:git:ssh://git@github.com/BiiT-Solutions/FormResultXLS.git</connection>
 		<developerConnection>scm:git:ssh://git@github.com/BiiT-Solutions/FormResultXLS.git</developerConnection>
 		<url>https://github.com/BiiT-Solutions/FormResultXLS.git</url>
-		<tag>form-result-xls</tag>
+		<tag>form-result-xls-1.2.33</tag>
 	</scm>
 
 	<dependencies>
