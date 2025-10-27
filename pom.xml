@@ -2,14 +2,14 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
 
 	<modelVersion>4.0.0</modelVersion>
-	<groupId>com.biit</groupId>
+	<groupId>com.biit-solutions</groupId>
 	<artifactId>form-result-xls</artifactId>
 	<packaging>jar</packaging>
 	<version>1.2.33-SNAPSHOT</version>
 	<name>Form Result XLS Conversor</name>
 
 	<parent>
-		<groupId>com.biit</groupId>
+		<groupId>com.biit-solutions</groupId>
 		<artifactId>versions</artifactId>
 		<version>[1.0,1.1)</version>
 		<relativePath /> <!-- lookup parent from repository -->
@@ -51,7 +51,7 @@
 
 	<dependencies>
 		<dependency>
-			<groupId>com.biit</groupId>
+			<groupId>com.biit-solutions</groupId>
 			<artifactId>form-structure</artifactId>
 		</dependency>
 		<dependency>

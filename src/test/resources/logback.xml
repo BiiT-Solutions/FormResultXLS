@@ -35,7 +35,7 @@
     </appender>
 
     <!-- Custom ones -->
-    <logger name="com.biit.form.result.xls.logger.XlsExporterLog" additivity="false" level="DEBUG">
+    <logger name="com.biit-solutions.form.result.xls.logger.XlsExporterLog" additivity="false" level="DEBUG">
         <appender-ref ref="DAILY"/>
         <appender-ref ref="CONSOLE"/>
     </logger>
